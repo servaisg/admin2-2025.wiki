@@ -1,0 +1,1 @@
+$mysqli = new mysqli("mariadb", "tp5user", "tp5password", "tp5db");
