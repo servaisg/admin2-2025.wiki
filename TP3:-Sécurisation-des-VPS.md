@@ -4,7 +4,7 @@ Noms des auteurs :  Aurélien Lannoye, Fabian Mone Canadell et Gaspard Servais
 Date de réalisation : 03/04/2025
 ## 
 ## 1. Mise en oeuvre de la procédure de sécurisation proposée par OVH
-*Commande utilisée :*
+***Commande utilisée :***
 ```
 sudo apt update && sudo apt upgrade -y
 ```
