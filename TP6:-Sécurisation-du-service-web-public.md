@@ -7,17 +7,106 @@ Date de réalisation : ....................................
 
 Documentez et faites le point ici sur l'état de sécurisation de votre serveur.  
 
+## Hardening
+
+### Mise à jour des logiciels et dépendances :
+```sudo apt update && sudo apt upgrade -y```
+
+### Suppression des services inutiles :
+```sudo apt purge nom_du_paquet```
+
+### Vérification des ports ouverts :
+```sudo netstat -tuln```
+
+### Outils de protection fail2bain:
+```
+  sudo apt install fail2ban
+  sudo systemctl enable fail2ban
+  sudo systemctl start fail2ban
+  sudo nano /etc/fail2ban/jail.local #changed to 30 seconds jailtime
+  sudo systemctl restart fail2ban
+```
+
+### au niveau de la couche intermédiaire (Docker Engine) : assurez-vous d’utiliser une version à jour:
+```
+docker version
+```
+
+
+
+
 # 3. Sécurisation des données
 
 ## 3.1. Isolation de la base de données
 
-- Documentez ici les modifications effectuées sur votre infrastructure pour isoler la base de données.  
+- Documentez ici les modifications effectuées sur votre infrastructure pour isoler la base de données.
+
+```nano /tp5-web/docker-compose.yml```
+service mariadb: 
+    networks: 
+        - db_net
+service php-fpm: 
+    networks:
+        - dmz
+        - db_net
+service nginx-dyn:
+    networks:
+        - dmz
+
 - Etablissez une procédure de validation de l'isolation de la base de données.  
+Connectivité entre php & db :
+```docker exec -it php-fpm ping mariadb```
+Connectivité entre nginx & db :
+```docker exec -it nginx-dyn ping mariadb```
 
 ## 3.2. Configuration d'un utilisateur non privilégié
 
-- Documentez les modifications effectuées
+- Documentez les modifications effectuées :
+
+Création du fichier init.sql
+```nano ~/tp5-web/init.sql```
+Contenu :
+```
+CREATE USER 'wt-user'@'php' IDENTIFIED BY 'wt-pwd';
+GRANT SELECT ON `woodytoys`.* TO 'wt-user'@'php';
+```
+
+Création du fichier my-resolve.cnf :
+```nano ~/tp5-web/my-resolve.cnf```
+Contenu:
+```
+[mariadb]
+disable-skip-name-resolve=1
+```
+
+Ajouter 2 lignes dans le docker-compose.yml dans services: mariadb: volumes :
+```nano ~/tp5-web/docker-compose.yml```
+Contenu :
+```
+        - ./init.sql:/docker-entrypoints-initdb.d/init.sql
+        - ./my-resolve.cnf:/etc/mysql/conf.d/my-resolve.cnf
+```
+et ceci dans services: mariadb: 
+```
+    env_file:
+        - ./db.env
+```
+
+Dans tous les fichiers .php remplacez ceci:
+```
+$mysqli = new mysqli("mariadb", "tp5user", "tp5password", "tp5db");
+```
+avec ceci :
+```
+$mysqli = new mysqli(
+    "mariadb",
+    getenv("MARIADB_USER"),
+    getenv("MARIADB_PASSWORD"),
+    "woodytoys"
+);
+```
 - Proposez une procédure de validation du fait que le serveur web ne peut pas effectuer d'opération dangereuse sur la DB. 
+
 ## 3.3.  Backup de la DB
 
 - Documentez la procédure de backup de votre base de données. 
@@ -32,8 +121,12 @@ Documentez et faites le point ici sur l'état de sécurisation de votre serveur.
 ## 4.1. HTTPS via un certificat auto-signé
 
 ### 4.1.1. Génération du certificat auto-signé avec OpenSSL
+```sudo openssl req -nodes -newkey rsa:4096 -keyout certificate/nginx-selfsigned.key -out certificate/nginx-selfsigned.csr```
+
+```sudo openssl x509 -signkey certificate/nginx-selfsigned.key -in certificate/nginx-selfsigned.csr -req -days 365 -out certificate/nginx-selfsigned.crt```
 
  - Montrez par un screenshot la mise en place de votre certificat auto-signé.  
+ 
 
 {: .question }
 >Que pense votre navigateur du certificat utilisé ?  Pourquoi ? Expliquez la problématique qui est ici mise en évidence.  
