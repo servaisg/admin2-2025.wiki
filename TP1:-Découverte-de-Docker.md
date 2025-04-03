@@ -124,7 +124,7 @@ Pour cette partie, on voulait personnaliser notre serveur web (nginx) en modifia
 ```
 docker exec -it mon-serveur-web /bin/bash
 ```
-Ensuite, j’ai mis à jour le container et installé quelques outils :
+2. Ensuite, j’ai mis à jour le container et installé quelques outils :
 ```
 apt update
 apt install nano net-tools
