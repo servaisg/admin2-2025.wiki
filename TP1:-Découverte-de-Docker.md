@@ -8,54 +8,172 @@ Date de réalisation : ....................................
 ### 1.1. Hello World 
 
 Pouvez-vous expliquer avec vos mots ce qui s'est passé suite à l'exécution de cette commande? 
+```
+docker run hello-world
+```
+Quand j’ai lancé cette commande, Docker a d’abord vérifié si l’image hello-world existait localement. Comme elle n'était pas encore sur ma machine, Docker est allé la télécharger depuis Docker Hub. Docker a lancé un container qui exécute simplement un message “Hello from Docker!”.
 
 ### 1.2.  Observer un container
-
+```
+docker container ls -a
+```
 
 Retrouvez les informations suivantes sur le container lancé précédemment : 
 1. Quel est son identifiant ? 
+1eb7bd485fc5
 2. Quel est son nom ? 
+zealous_kirch
 3. Quel est son état ? 
-4. Quel est le nom de son image?  Avez-vous vu au point 1.1. d''où cette image provenait?  
-5. Quelle commande le container a-t-il exécuté? 
+Exited (0) 5 weeks ago
+4. Quel est le nom de son image?  Avez-vous vu au point 1.1. d''où cette image provenait?
+hello-world, Oui elle vient de Docker Hub
+5. Quelle commande le container a-t-il exécuté?
+"/hello" 
 6. Si vous avez installer Docker Desktop, pouvez-vous retrouver ces mêmes informations dans l'interface graphique? 
+Oui, dans l’onglet “Containers” je vois le nom, l’état, l’image, etc
 
 ### 1.3. Les images 
-
-1. Quelles informations voyez-vous?  Quel est le lien avec ce que vous avez observé auparavant? 
-2. Comparez l'output de cette commande avec la vue correspondante de l'interface graphique.  
+```
+docker image ls
+```
+1. Quelles informations voyez-vous?  Quel est le lien avec ce que vous avez observé auparavant?
+- Nom de l’image (REPOSITORY) : ```hello-world```
+- TAG : ```latest```
+- IMAGE ID : ```74cc54e27dc4```
+- CREATED : ```2 months ago```
+- SIZE : ```10.1kB```
+C’est l’image que Docker a utilisée pour lancer le container avec ```docker run``` 
+2. Comparez l'output de cette commande avec la vue correspondante de l'interface graphique.
+Dans le terminal, la commande docker images montre une liste des images avec des colonnes comme ```REPOSITORY```, ```TAG```, ```IMAGE ID```, ```CREATED```, ```SIZE```  
 3. Essayez de trouver la commande qui vous permettra de supprimer cette image.  C'est une bonne idée de ne pas conserver les images non utilisées sur votre système de fichiers : même avec la mutualisation de couches, elles prennent de l'espace sur le disque! 
+la commande c'est  
+```
+docker image rm hello-world
+```
+
 
 ## 2. Utiliser un container
 
 ### 2.1. Interagir avec un container
-
+```
+docker run -it ubuntu bash
+```
 1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus? 
-2. Chaque container Docker est destiné à exécuter une commande unique.  Quelle est-elle dans ce cas-ci? 
+- ```-i``` : permet de garder la session ouverte
+- ```-t``` : donne une interface type terminal.
+2. Chaque container Docker est destiné à exécuter une commande unique.  Quelle est-elle dans ce cas-ci?
+Dans ce cas, la commande principale est ```bash```. 
 3. Dans le container, quels sont les processus présents?  Et leurs PIDs? 
+J'ai tapé
+```
+ps aux
+```
+Je vois bash avec le PID 1.
 4. Avec quel utilisateur êtes-vous loggé? 
+Je vois que je suis connecté en ```root```.
 5. Votre container a-t'il accès à Internet?  Qui est son résolveur? 
+Oui, en testant :
+```
+ping google.com
+```
+je recois des réponses tels que
+```
+Envoi d’une requête 'ping' sur google.com [64.233.166.100] avec 32 octets de données :
+Réponse de 64.233.166.100 : octets=32 temps=10 ms TTL=55
+Réponse de 64.233.166.100 : octets=32 temps=10 ms TTL=55
+Réponse de 64.233.166.100 : octets=32 temps=11 ms TTL=55
+```
 
 ### 2.2. Inspecter un container
 
 
 1. Chaque container dispose d'une interface réseau.  Quelle est l'adresse **IP** de l'interface de votre container? 
-2.  Votre container a-t'il des **ports** ouverts?  
+```
+docker inspect zealous_kirch | Select-String "IPAddress"
+```
 
-
+```
+"IPAddress": "172.17.0.2",
+                    "IPAddress": "172.17.0.2",
+```
+2.  Votre container a-t'il des **ports** ouverts? 
+```
+"PortBindings": {},
+```
 ### 2.3. Faire tourner un service dans un container
-
-
-
 - Qu'avez-vous observé au niveau des "ports" ?  Expliquez et illustrez votre réponse avec des screenshots. 
+Je fais donc
+```
+docker run --name mon-serveur-web nginx
+```
+Le serveur tourne, mais je ne peux pas y accéder depuis l’extérieur.  
+Relancement avec redirection de port :
+```
+docker run -p 80:80 --name mon-serveur-web nginx
+```
+![image](https://github.com/user-attachments/assets/c0a4a22b-ed2d-4b03-8b59-02b0f9db5c48)
+Différence :
 
+Cette fois, Docker redirige le port 80 du container vers le port 80 de mon PC. Je peux donc ouvrir mon navigateur et aller sur http://localhost
 
 ## 3. Construire des images
 
 ### 3.1. Figer un container 
+Pour cette partie, on voulait personnaliser notre serveur web (nginx) en modifiant par exemple la page d’accueil.
+1. J’ai lancé un container nginx et je suis entré dedans avec la commande :
+```
+docker exec -it mon-serveur-web /bin/bash
+```
+Ensuite, j’ai mis à jour le container et installé quelques outils :
+```
+apt update
+apt install nano net-tools
+```
+3. J’ai ensuite modifié la page HTML dans ce dossier : /usr/share/nginx/html/index.html  
+J’ai utilisé nano pour l’éditer. J’ai mis un message personnalisé pour voir la différence.
 
-
+4. Une fois que la page était comme je voulais, j’ai quitté le container et j’ai créé une image à partir de celui-ci :
+```
+docker container commit mon-serveur-web mon-nginx-perso
+```
+5. J’ai vérifié que l’image avait bien été créée avec :
+```
+docker image ls
+```
+6. Ensuite, j’ai arrêté le container d’origine (docker stop mon-serveur-web) et j’ai lancé un nouveau container à partir de mon image personnalisée :
+```
+docker run -d -p 80:80 --name mon-nginx-final mon-nginx-perso
+```
+Et ça a marché, j’ai bien vu ma page modifiée dans le navigateur !
 ### 3.2. Créer une image sur base d'un Dockerfile
+Cette fois, j’ai voulu faire la même chose, mais en mode plus propre, avec un Dockerfile. Voici comment j’ai fait :
+
+1. J’ai créé un dossier et mis dedans deux fichiers :
+
+- Dockerfile
+
+- index.html
+
+2. Mon Dockerfile ressemblait à ça :
+
+```
+FROM nginx:latest
+RUN apt update
+RUN apt install -y nano net-tools
+COPY index.html /usr/share/nginx/html/
+```
+3. Ensuite, dans le dossier, j’ai construit l’image avec :
+
+```
+docker build -t mon-nginx-dockerfile .
+```
+4. Une fois l’image créée, je l’ai lancée avec :
+
+```
+docker run -d -p 80:80 --name test-nginx-df mon-nginx-dockerfile
+```
+Et ça a fonctionné : en allant sur mon navigateur, j’ai vu ma page personnalisée.
+
 
 
 ## Exercices récapitulatifs
