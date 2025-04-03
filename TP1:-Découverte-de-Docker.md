@@ -1,5 +1,5 @@
 
-Noms des auteurs :  ....................................
+Noms des auteurs :  Aurélien Lannoye, Fabian Mone Canadell, 
 Date de réalisation : ....................................
 
 
