@@ -71,28 +71,91 @@ Le réseau ```bridge``` est pratique pour les ***tests simples***, mais pour des
 ### 2.2. Réseaux définis par l'utilisateur 
 
 1. Le nouveau container ajouté sur le réseau ```my-net``` peut-il contacter les deux précédents (liés au réseau bridge par défaut)?  A-t-il accès à Internet?
+- Non, il ne peut pas contacter les containers sur bridge.
+- Oui, il a accès à Internet.
 2. Quels sont les différences entre ce nouveau réseau et le bridge par défaut?  Quels en sont les avantages et inconvénients ? 
-
+Les réseaux définis par l’utilisateur permettent une architecture claire, sécurisée et scalable, idéale pour des projets multi-services.
 ## 3. Docker-compose
 
 1. Qu'avez-vous observé lors de cette première expérience avec Docker Compose ?  Faites un court bilan sur base de screenshots. 
-2. Documentez les commandes importantes. 
+Nous avons observé que Docker Compose facilite énormément la gestion d'une infrastructure multi-containers. En une seule commande (`docker-compose up`), tous les services (containers, volumes, réseaux) sont lancés.
 
+Chaque élément est préfixé automatiquement par le nom du projet (ex : `tp2-web1-1`, `tp2-web2-1`).
+
+Le partage de volume entre les deux containers fonctionne parfaitement : une modification sur le volume est visible sur les deux sites.
+- Le lancement de l’infra dans le terminal (`docker-compose up`)
+- Le résultat sur le navigateur (`localhost:80` et `localhost:81`)
+
+2. Documentez les commandes importantes. 
+- Lancer l’infrastructure :
+```
+docker-compose up
+```
+Arrêter et supprimer l’infrastructure :
+```
+docker-compose down
+```
+Liste des objets créés :
+
+```
+docker ps         
+docker volume ls  
+docker network ls
+``` 
+Inspecter les IPs :
+```
+docker inspect <nom_du_container>
+```
 ## 4. Exercices récapitulatifs
 
 ### 4.1. Mise en application simple
-
- Votre infrastructure est-elle conforme à ce qui était attendu?  Comment avez-vous pu la valider?  Donnez les commandes utilisées et illustrez le résultat par des screenshots. 
+Créer une infrastructure composée de 3 containers, 2 volumes, 2 réseaux, et avec différents montages.
+ Votre infrastructure est-elle conforme à ce qui était attendu?  Comment avez-vous pu la valider?  Donnez les commandes utilisées et illustrez le résultat par des screenshots.   
+Nous avons utilisé `docker-compose up` pour lancer l'infrastructure définie dans un fichier `docker-compose.yml`.
+- Aperçu du fichier `docker-compose.yml`
+- `docker volume ls`, `docker network ls`, `docker ps` montrant que tout est bien créé
+- Accès aux containers ou au volume partagé si applicable
+```
+docker-compose up
+docker-compose down
+docker exec -it containerA bash
+```
 
 ### 4.2. Exemple du cours théorique
 
-1. Dans cette infrastructure, comment les données sont-elles partagées?  Via des Bind Mounts ou des Volumes?  Pourquoi ? 
+1. Dans cette infrastructure, comment les données sont-elles partagées?  Via des Bind Mounts ou des Volumes?  Pourquoi ?   
+Les données sont partagées :
+- via un **Bind Mount** pour le container `web` (chemin `./src:/app`)
+- via un **Volume Docker** pour le container `db` (`db-data:/var/lib/mysql`)
+Le Bind Mount permet de modifier les fichiers source facilement (développement), tandis que le volume permet la persistance des données MySQL.
 2. Quels sont les spécificités de chaque container? 
+- `web` : expose le port 3000, lié au dossier `src` du projet.
+- `db` : utilise l'image `mysql`, stocke les données dans un volume, et utilise une variable d’environnement pour le mot de passe root.
 3. Une fois démarrée, l'infrastructure est-elle conforme à ce qui était attendu?  Comment avez-vous pu la valider?  Donnez les commandes utilisées et illustrez le résultat par des screenshots. 
+L’infrastructure a été lancée avec :
+```
+docker-compose up
+```
+- Lancement de l’infra
+
+- docker ps avec les deux containers en marche
+
+- docker volume ls avec le volume db-data
 
 
 ### 4.3. Exemple du tutoriel Docker
 
 1. Quelles sont vos observations suite à la réalisation de ce tutoriel ? 
+Ce tutoriel montre comment construire une application Python qui utilise un container Redis comme cache.
+
+C’est un excellent exemple de séparation des responsabilités : la logique applicative est isolée de la base de données/cache.
 2. Sur quelle base les containers sont-ils lancés ? 
+Les containers sont lancés à partir d’un fichier `docker-compose.yml`, qui définit :
+- le service `web`
+- le service `redis`
 3. Qu'avez-vous appris de nouveau ? 
+- Utiliser `depends_on` dans Docker Compose
+- Structurer une app en microservices
+- Interconnecter des services simplement via le nom du container
+- Isoler les rôles entre services
+
