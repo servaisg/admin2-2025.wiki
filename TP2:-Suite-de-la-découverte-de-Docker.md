@@ -26,6 +26,8 @@ Quelles sont les différences entre les deux types de volumes utilisés ici ?  D
 Bind Mount = idéal pour dev & debug rapide  
 Docker Volume = recommandé en production ou multi-containers 
  
+![chrome_lKplhskDHw](https://github.com/user-attachments/assets/349af5a7-96bc-40d4-b3e9-02cefb785e36)
+
 ## 2. Les réseaux Docker  
 
 Documentez les commandes importantes de cette section.   
@@ -45,7 +47,6 @@ Associer un container à un réseau :
 ```
 docker run --name web-my-net --net my-net custom-nginx
 ```
-![chrome_lKplhskDHw](https://github.com/user-attachments/assets/eaeb36f3-869f-419b-ad6c-21ad880b7314)
 
 ### 2.1. Réseau par défaut
 
