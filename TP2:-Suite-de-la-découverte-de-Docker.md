@@ -127,6 +127,7 @@ docker-compose up
 docker-compose down
 docker exec -it containerA bash
 ```
+![image](https://github.com/user-attachments/assets/b933d21f-891a-412b-907e-948141dc792d)
 
 ### 4.2. Exemple du cours théorique
 
@@ -137,7 +138,7 @@ Les données sont partagées :
 Le Bind Mount permet de modifier les fichiers source facilement (développement), tandis que le volume permet la persistance des données MySQL.  
 ***2. Quels sont les spécificités de chaque container?***   
 - `web` : expose le port 3000, lié au dossier `src` du projet.
-- `db` : utilise l'image `mysql`, stocke les données dans un volume, et utilise une variable d’environnement pour le mot de passe root.
+- `db` : utilise l'image `mysql`, stocke les données dans un volume, et utilise une variable d’environnement pour le mot de passe root.   
 ***3. Une fois démarrée, l'infrastructure est-elle conforme à ce qui était attendu?  Comment avez-vous pu la valider?  Donnez les commandes utilisées et illustrez le résultat par des screenshots.***   
 L’infrastructure a été lancée avec :  
 ```
