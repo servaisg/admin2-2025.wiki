@@ -245,3 +245,4 @@ COPY script.py /script.py
 
 CMD ["python", "/script.py"]
 ```
+![image](https://github.com/user-attachments/assets/4b6bc59b-aa05-4c85-90cb-404400199cd8)
