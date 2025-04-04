@@ -6,12 +6,44 @@ Date de réalisation : 04/04/2025
 ## 1. Les volumes Docker
 
 Documentez les commandes importantes de cette section. 
-
+***Bind Mount***
+```
+docker run -p 80:80 --name web-bind --mount type=bind,source="${PWD}\html",target=/usr/share/nginx/html/ custom-nginx
+```
+***Docker Volume***
+```
+docker run -p 80:80 --name web-volume --mount source=mon-volume,target=/usr/share/nginx/html/ custom-nginx
+```
+Création manuelle d’un volume (optionnel) :
+```
+docker volume create mon-volume
+```
+Inspecter un volume :
+```
+docker volume inspect mon-volume
+```
 Quelles sont les différences entre les deux types de volumes utilisés ici ?  Dans quel cas utiliser l'un plutôt que l'autre? 
-
+Bind Mount = idéal pour dev & debug rapide
+Docker Volume = recommandé en production ou multi-containers
 ## 2. Les réseaux Docker
 
 Documentez les commandes importantes de cette section. 
+Lister les réseaux :
+```
+docker network ls
+```
+Créer un réseau personnalisé :
+```
+docker network create my-net
+```
+Inspecter un réseau :
+```
+docker network inspect my-net
+```
+Associer un container à un réseau :
+```
+docker run --name web-my-net --net my-net custom-nginx
+```
 ### 2.1. Réseau par défaut
 
 1.  Quelles sont les interfaces réseau et adresses IP de chaque container? Vous pouvez trouvez cette information soit depuis l'hôte avec un ```docker inspect```(cfr TP1), soit depuis le container lui-même.  Note dans ce dernier cas : Si la commande ```ip addr```n'est pas disponible, installez le package ```iproute2```. 
