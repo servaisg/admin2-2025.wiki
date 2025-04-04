@@ -24,7 +24,8 @@ docker volume inspect mon-volume
 ```
 Quelles sont les différences entre les deux types de volumes utilisés ici ?  Dans quel cas utiliser l'un plutôt que l'autre?   
 Bind Mount = idéal pour dev & debug rapide  
-Docker Volume = recommandé en production ou multi-containers  
+Docker Volume = recommandé en production ou multi-containers 
+ 
 ## 2. Les réseaux Docker  
 
 Documentez les commandes importantes de cette section.   
@@ -44,6 +45,8 @@ Associer un container à un réseau :
 ```
 docker run --name web-my-net --net my-net custom-nginx
 ```
+![chrome_lKplhskDHw](https://github.com/user-attachments/assets/eaeb36f3-869f-419b-ad6c-21ad880b7314)
+
 ### 2.1. Réseau par défaut
 
 1.  Quelles sont les interfaces réseau et adresses IP de chaque container? Vous pouvez trouvez cette information soit depuis l'hôte avec un ```docker inspect```(cfr TP1), soit depuis le container lui-même.  Note dans ce dernier cas : Si la commande ```ip addr```n'est pas disponible, installez le package ```iproute2```.   
