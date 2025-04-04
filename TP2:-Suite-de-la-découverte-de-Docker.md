@@ -149,6 +149,7 @@ docker-compose up
 - docker ps avec les deux containers en marche
 
 - docker volume ls avec le volume db-data
+![image](https://github.com/user-attachments/assets/79876fbc-51c5-4a9a-b1a5-1f2191493b48)
 
 
 ### 4.3. Exemple du tutoriel Docker
