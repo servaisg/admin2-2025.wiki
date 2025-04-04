@@ -1,7 +1,7 @@
 # TP6 : Sécurisation du service web public
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs :  Gaspard Servais
+Date de réalisation : 29.03.2025
 
 # 2. Sécurisation serveur
 
@@ -32,16 +32,14 @@ Documentez et faites le point ici sur l'état de sécurisation de votre serveur.
 docker version
 ```
 
-
-
-
 # 3. Sécurisation des données
 
 ## 3.1. Isolation de la base de données
 
 - Documentez ici les modifications effectuées sur votre infrastructure pour isoler la base de données.
 
-```nano /tp5-web/docker-compose.yml```
+```nano ~/tp6-secu/docker-compose.yml```
+Ajouter cettes lignes :
 service mariadb: 
     networks: 
         - db_net
@@ -65,10 +63,29 @@ Connectivité entre nginx & db :
 
 Création du fichier init.sql
 ```nano ~/tp5-web/init.sql```
-Contenu :
+Contenu donné dans le TP :
 ```
 CREATE USER 'wt-user'@'php' IDENTIFIED BY 'wt-pwd';
 GRANT SELECT ON `woodytoys`.* TO 'wt-user'@'php';
+```
+Contenu que nous utilisons et generé par ChatGPT en donnant les erreurs que nous avons recontrées :
+```
+-- Suppression des utilisateurs existants (si relance du conteneur)
+DROP USER IF EXISTS 'wt-user'@'%';
+DROP USER IF EXISTS 'wt-user'@'php-fpm.tp6-secu_db_net';
+
+-- Création de l'utilisateur pour toutes les IP (optionnel)
+CREATE USER 'wt-user'@'%' IDENTIFIED BY 'wt-password';
+
+-- Création de l'utilisateur spécifiquement pour php-fpm
+CREATE USER 'wt-user'@'php-fpm.tp6-secu_db_net' IDENTIFIED BY 'wt-password';
+
+-- Donner uniquement le droit SELECT (lecture)
+GRANT SELECT ON woodytoys.* TO 'wt-user'@'%';
+GRANT SELECT ON woodytoys.* TO 'wt-user'@'php-fpm.tp6-secu_db_net';
+
+-- Appliquer les changements
+FLUSH PRIVILEGES;
 ```
 
 Création du fichier my-resolve.cnf :
@@ -96,25 +113,44 @@ Dans tous les fichiers .php remplacez ceci:
 ```
 $mysqli = new mysqli("mariadb", "tp5user", "tp5password", "tp5db");
 ```
-avec ceci :
+avec ceci (Source: ChatGPT avec le prompt du erreur qu'on avait avec les permission du DB):
 ```
-$mysqli = new mysqli(
-    "mariadb",
-    getenv("MARIADB_USER"),
-    getenv("MARIADB_PASSWORD"),
-    "woodytoys"
-);
+// Charger les variables depuis db.env
+$envPath = '/var/www/db.env';
+if (file_exists($envPath)) {
+    $lines = file($envPath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    foreach ($lines as $line) {
+        if (str_starts_with(trim($line), '#')) continue;
+        putenv(trim($line));
+    }
+}
+
+// Récupérer les variables d'environnement
+$db_host = getenv("DB_HOST");
+$db_user = getenv("DB_USER");
+$db_pass = getenv("DB_PASS");
+$db_name = getenv("DB_NAME");
+
+// Connexion
+$mysqli = new mysqli($db_host, $db_user, $db_pass, $db_name);
 ```
 - Proposez une procédure de validation du fait que le serveur web ne peut pas effectuer d'opération dangereuse sur la DB. 
 
 ## 3.3.  Backup de la DB
 
-- Documentez la procédure de backup de votre base de données. 
+### Documentez la procédure de backup de votre base de données. 
+
+```
+$ docker exec mariadb mariadb-dump --all-databases -uroot -p"rootpassword"'  > ~tp6-secu/all-databases.sql
+```
 - Si vous avez réalisé le bonus proposé, documentez-le et prouvez son fonctionnement.    
 
 ## 3.4. Logs de la DB
 
-- Documentez brièvement comment accéder aux logs de la DB. 
+### Documentez brièvement comment accéder aux logs de la DB. 
+```
+docker logs mariadb
+```
 
 # 4. Sécurisation des communications avec HTTPS
 
@@ -125,20 +161,119 @@ $mysqli = new mysqli(
 
 ```sudo openssl x509 -signkey certificate/nginx-selfsigned.key -in certificate/nginx-selfsigned.csr -req -days 365 -out certificate/nginx-selfsigned.crt```
 
- - Montrez par un screenshot la mise en place de votre certificat auto-signé.  
- 
+- Montrez par un screenshot la mise en place de votre certificat auto-signé. 
+```
+dnsadmin@vps-1b3ffdfe:~/tp6-secu/nginx$ openssl x509 -noout -text -in certificate/nginx-selfsigned.crt
+Certificate:
+    Data:
+        Version: 1 (0x0)
+        Serial Number:
+            4c:4f:29:d5:6b:9a:e3:39:f4:fe:3c:32:41:13:f0:55:47:41:de:f0
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: C = BE, ST = Brussels, L = Brussels, O = L1-8 EPHEC, OU = Web services, CN = www.l1-8.ephec-ti.be
+        Validity
+            Not Before: Mar 31 14:07:26 2025 GMT
+            Not After : Mar 31 14:07:26 2026 GMT
+        Subject: C = BE, ST = Brussels, L = Brussels, O = L1-8 EPHEC, OU = Web services, CN = www.l1-8.ephec-ti.be
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (4096 bit)
+                Modulus:
+``` 
 
 {: .question }
 >Que pense votre navigateur du certificat utilisé ?  Pourquoi ? Expliquez la problématique qui est ici mise en évidence.  
+Le navigateur a un probléme avec notre certificat comme les info envoyé ne sont pas encrypté.
 
 ### 4.1.2. Configuration de Nginx en HTTPS pour le virtualhost ```www```
 
 - Documentez la configuration en HTTPS de nginx.  Montrez via des screenshots bien choisi qu'elle est fonctionnelle.  
 
+nginx.conf :
+```
+server {
+        listen 80;
+        server_name www.l1-8.ephec-ti.be;
+        return 301 https://$host$request_uri;
+
+
+}
+
+      server {
+        listen 443 ssl;
+        server_name www.l1-8.ephec-ti.be;
+
+        ssl_certificate /etc/letsencrypt/live/www.l1-8.ephec-ti.be/fullchain.pem; 
+        ssl_certificate_key /etc/letsencrypt/live/www.l1-8.ephec-ti.be/privkey.pem;
+
+        root /var/www/html/dyn;
+        index index.php index.html;
+
+        location / {
+            try_files $uri $uri/ =404;
+        }
+
+        location ~ \.php$ {
+            fastcgi_pass php-fpm:9000;
+            fastcgi_index index.php;
+            include fastcgi_params;
+            fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        }
+
+}
+```
+
 
 ## 4.2. Obtention d'un certificat Let's Encrypt pour le site ```www```
 
 Documentez et prouvez la mise en place du certificat let's Encrypt sur vos virtuals hosts.  
+
+J'ai eu des problémes avec l'image nginx que je utilise, ChatGPT m'a proposé d'utiliser ce nginx.Dockerfile :
+
+```
+FROM debian:bullseye
+
+# Installation de nginx, certbot, et plugin nginx
+RUN apt-get update && \
+    apt-get install -y nginx certbot python3-certbot-nginx && \
+    apt-get clean
+
+# Copie de la configuration nginx et du site
+COPY ./nginx/nginx.conf /etc/nginx/nginx.conf
+COPY ./html /var/www/html
+
+# Exposer les ports
+EXPOSE 80 443
+
+# Lancer nginx au démarrage
+CMD ["nginx", "-g", "daemon off;"]
+```
+Changement du docker-compose.yml :
+```
+  nginx-dyn:
+    build:
+      context: .
+      dockerfile: nginx.Dockerfile
+    container_name: nginx-dyn
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./html:/var/www/html
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/certificate:/etc/nginx/certificate
+      - ./letsencrypt:/etc/letsencrypt          
+    depends_on:
+      - php-fpm
+      - mariadb
+    networks:
+      - dmz
+
+```
+
+```
+docker exec -it nginx-dyn certbot --nginx -d www.l1-8.ephec-ti.be
+```
 
 {: .question}
 >1. Examinez les logs dans le fichier ```/var/log/letsencrypt/letsencrypt.log```
@@ -150,8 +285,12 @@ Documentez et prouvez la mise en place du certificat let's Encrypt sur vos virtu
 >2. Vérifiez votre configuration ```nginx```: qu'est ce qui a changé? 
 >3. Vérifiez si votre site web possède à présent un certificat signé par Let's Encrypt et s'il est accepté par votre navigateur
 >4. Examinez le certificat reçu avec l'outil OpenSSL, et identifiez les champs indiquant la signature du CA. 
->5. Vérifiez également le statut HTTPS du second Virtual Host : ```blog.lx-y.ephec-ti.be```.  Que se passe-t-il?  Comment pouvez-vous corriger ça ? 
+>5. Vérifiez également le statut HTTPS du second Virtual Host : ```blog.lx-y.ephec-ti.be```.  Que se passe-t-il?  Comment pouvez-vous corriger ça ?
 
+5. Pour le blog j'ai utiliser ce commande ci :
+```
+docker exec -it nginx-dyn certbot --nginx -d blog.l1-8.ephec-ti.be
+``` 
 
 
 ## 4.3.  Obtention manuelle d'un certificat pour le domaine
