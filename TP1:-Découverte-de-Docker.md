@@ -180,11 +180,68 @@ Et ça a fonctionné : en allant sur mon navigateur, j’ai vu ma page personnal
 
 Documentez ici la réalisation des exercices, via des explications et des snapshots. 
 ### 4.1. Démarrer un serveur Web Apache
+Pour cet exercice, nous avons utilisé l'image officielle Apache (httpd) disponible sur Docker Hub.
+L’objectif était de créer deux virtual hosts sur un même container, accessibles via :
+- http://localhost
+
+![image](https://github.com/user-attachments/assets/ec1f479b-04c1-4191-b860-81c8fd3e2eed)
 
 
+- http://localhost:8080
+![image](https://github.com/user-attachments/assets/3ead4cf6-1fa3-48c5-ba71-f5e6fcfabcdd)
+
+
+1. Création d’un dossier avec deux sous-dossiers site1 et site2, contenant chacun un fichier index.html personnalisé.  
+
+2. Création d’un Dockerfile avec les instructions suivantes :  
+```
+FROM httpd
+
+COPY ./my-httpd.conf /usr/local/apache2/conf/httpd.conf
+COPY ./site1/index.html /usr/local/apache2/htdocs/site1/
+COPY ./site2/index.html /usr/local/apache2/htdocs/site2/
+
+CMD ["httpd-foreground"]
+```
+3. Modification du fichier de configuration Apache pour ajouter les deux virtual hosts.
+
+4. Lancement de deux containers l’un après l’autre (un pour chaque site) afin de capturer les écrans.
 ### 4.2. Lancer un résolveur Bind dans un container Docker
 
 1. Quelle configuration avez-vous effectuée au niveau des ports ? 
-2. Qu'avez-vous observé dans la trace Wireshark qui prouve que la configuration est correcte?  Illustrez avec un screenshot de la capture. 
+Nous avons redirigé les ports 53 en UDP et TCP vers le container :
+- p 53:53/udp
+
+- p 53:53/tcp
+2. Qu'avez-vous observé dans la trace Wireshark qui prouve que la configuration est correcte?  Illustrez avec un screenshot de la capture.
+Nous avons utilisé l’outil nslookup :
+```
+nslookup google.com 127.0.0.1
+```
+![powershell_Ehu3DlFZZC](https://github.com/user-attachments/assets/d16b07d7-9b9f-483d-8357-926aa1e4e99d)
+
+Puis lancé Wireshark avec un filtre DNS :
+```
+dns
+```
+![Wireshark_nAnCRRhbA5](https://github.com/user-attachments/assets/1e5c49e8-9773-4994-8371-cae296da4eb9)
+
+Nous avons observé une requête DNS envoyée à 8.8.8.8, prouvant que le container agit bien en tant que forwarder. 
 
 ### 4.3. Container avec script Python
+Nous avons créé une image Docker à partir de python:3.10-slim qui exécute un petit script affichant l’heure actuelle.
+
+- script.py
+```
+from datetime import datetime
+now = datetime.now()
+print(f"Nous sommes le {now.date()} à {now.time()}")
+```
+- Dockerfile
+```
+FROM python:3.10-slim
+
+COPY script.py /script.py
+
+CMD ["python", "/script.py"]
+```
