@@ -89,6 +89,9 @@ Chaque élément est préfixé automatiquement par le nom du projet (ex : `tp2-w
 Le partage de volume entre les deux containers fonctionne parfaitement : une modification sur le volume est visible sur les deux sites.  
 - Le lancement de l’infra dans le terminal (`docker-compose up`)
 - Le résultat sur le navigateur (`localhost:80` et `localhost:81`)
+![chrome_ghHqMQqRxP](https://github.com/user-attachments/assets/0b4ba43e-2600-49ac-9068-66d48562ecea)
+
+![chrome_qWmTS7NRPD](https://github.com/user-attachments/assets/5ff0d3d1-2c25-42f7-8d30-0df5d74ed381)
 
 ***2. Documentez les commandes importantes.***   
 - Lancer l’infrastructure :  
