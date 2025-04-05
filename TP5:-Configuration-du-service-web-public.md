@@ -7,16 +7,23 @@ Documentez ou mettez à jour votre documentation concernant votre infrastructure
 
 Pour le service Web en particulier : quelle organisation utilisez-vous pour vos fichiers de config, sur Github et sur le VPS qui héberge le service Web? 
 - On a créé un dossier /tp5-web dans notre dépôt pour stocker tous les fichiers de config liés au service web.
-  - ```docker-compose.yml```
-
-  - ```nginx/``` → avec nginx.conf + Dockerfile nginx
-
-  - ```php/``` → avec Dockerfile PHP-FPM
-
-  - ```html/``` → avec les fichiers HTML pour les deux sites (www et blog)
-
-  - ```sql/``` → pour les fichiers de création de la base de données
-
+tp5-web/
+├── docker-compose.yml
+├── php.Dockerfile
+├── html/
+│   ├── blog/
+│   │   └── index.html
+│   ├── dyn/
+│   │   ├── ajout.php
+│   │   ├── article.php
+│   │   ├── articles.php
+│   │   ├── index.php
+│   │   └── products.php
+│   └── www/
+│       └── index.html
+├── nginx/
+│   ├── Dockerfile
+│   └── nginx.conf
 
 # 1. Configuration de base d'un serveur web
 
