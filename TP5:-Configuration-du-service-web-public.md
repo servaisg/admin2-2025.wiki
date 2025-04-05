@@ -26,7 +26,12 @@ tp5-web/
 │   ├── Dockerfile  
 │   └── nginx.conf  
 ```
-
+- html/www/ contient la page statique de notre premier site.
+- html/blog/ contient une page statique séparée pour le VirtualHost blog.
+- html/dyn/ contient les pages PHP dynamiques de notre projet (ajout.php, article.php, etc.).
+- nginx/ contient notre Dockerfile nginx et le fichier de configuration nginx.conf.
+- php.Dockerfile permet de créer notre image PHP-FPM.
+- docker-compose.yml orchestre tout le projet.
 # 1. Configuration de base d'un serveur web
 
 Documentez la première version de votre configuration Web avec : 
