@@ -1,6 +1,6 @@
 # TP2 : Suite de la découverte de Docker
 
-Noms des auteurs :  Aurélien Lannoye et Fabian Mone Canadell 
+Noms des auteurs :  Aurélien Lannoye et Fabian Mone Canadell   
 Date de réalisation : 04/04/2025
 
 ## 1. Les volumes Docker
