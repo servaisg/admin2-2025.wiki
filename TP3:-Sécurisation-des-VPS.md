@@ -1,6 +1,6 @@
 # TP3 : Sécurisation des VPS
 
-Noms des auteurs :  Aurélien Lannoye, Fabian Mone Canadell et Gaspard Servais
+Noms des auteurs :  Aurélien Lannoye et Fabian Mone Canadell  
 Date de réalisation : 03/04/2025
 ## 
 ## 1. Mise en oeuvre de la procédure de sécurisation proposée par OVH
