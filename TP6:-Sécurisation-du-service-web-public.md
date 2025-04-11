@@ -40,7 +40,8 @@ docker version
 
 ```nano ~/tp6-secu/docker-compose.yml```
 Ajouter cettes lignes :
-```service mariadb: 
+```
+service mariadb: 
     networks: 
         - db_net
 service php-fpm: 
