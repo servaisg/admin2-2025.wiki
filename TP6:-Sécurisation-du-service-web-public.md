@@ -40,7 +40,7 @@ docker version
 
 ```nano ~/tp6-secu/docker-compose.yml```
 Ajouter cettes lignes :
-service mariadb: 
+```service mariadb: 
     networks: 
         - db_net
 service php-fpm: 
@@ -50,10 +50,13 @@ service php-fpm:
 service nginx-dyn:
     networks:
         - dmz
+```
 
-- Etablissez une procédure de validation de l'isolation de la base de données.  
+- Etablissez une procédure de validation de l'isolation de la base de données. 
+ 
 Connectivité entre php & db :
 ```docker exec -it php-fpm ping mariadb```
+
 Connectivité entre nginx & db :
 ```docker exec -it nginx-dyn ping mariadb```
 
