@@ -39,6 +39,7 @@ docker version
 - Documentez ici les modifications effectuées sur votre infrastructure pour isoler la base de données.
 
 ```nano ~/tp6-secu/docker-compose.yml```
+
 Ajouter cettes lignes :
 ```
 service mariadb: 
