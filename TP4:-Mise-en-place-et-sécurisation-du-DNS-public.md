@@ -255,12 +255,14 @@ En résumé, la signature fonctionne, mais la chaîne de confiance n'est pas com
 ## 2.4. Configurer un résolveur pour valider le DNSSEC
 
 - Quelle(s) instruction(s) Bind permettent de contrôler si un résolveur effectue une validation DNSSEC ou non?  
-Afin de valider le DNSSEC, j'ai configuré un résolveur DNS sur mon serveur. Voici les étapes :
-- Vérification de la validation DNSSEC dans Bind9 :
-Bind9, dans ses versions récentes, active la validation DNSSEC par défaut. Cependant, il est possible de configurer spécifiquement la validation DNSSEC via le fichier de configuration named.conf en ajoutant les lignes suivantes :
-```
-dnssec-validation auto;
-```
+Dans le fichier named.conf, la directive suivante permet de contrôler si le résolveur BIND valide ou non les signatures DNSSEC :
+```dnssec-validation auto;```
+Cette ligne signifie que BIND va automatiquement utiliser les clés publiques des zones racines (root hints) pour valider les signatures DNSSEC des zones qu’il interroge.
+- Vérification de la validation DNSSEC dans Bind9 : 
+Pour vérifier la validation DNSSEC, on peut utiliser : 
+```dig +dnssec www.l1-8.ephec-ti.be```
+Si le flag ad apparaît dans la section flags, cela signifie que la signature DNSSEC a été validée avec succès par le résolveur.
+Dans notre cas, ce flag est absent, ce qui montre que la validation DNSSEC n’est pas complète, probablement parce que le record DS n’a pas été ajouté dans la zone parente ephec-ti.be.
 # Pour aller plus loin (facultatif)
 
 Si vous avez réalisé des bonus, documentez-les ici.  
