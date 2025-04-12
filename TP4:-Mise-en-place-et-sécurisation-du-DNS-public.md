@@ -241,8 +241,12 @@ l1-8.ephec-ti.be. IN DS 35167 8 2 036B4C93AF0E5C711D9016FB0A6EEBCB2EF6E6DF7F8778
 
  - Documentez et commentez ici les résultats obtenus en validant votre configuration avec les trois outils mentionnés. 
 ![image](https://github.com/user-attachments/assets/9a725abc-b5d9-4d02-b890-88bef9a31546)
-- dig : J'ai utilisé dig pour récupérer les signatures RRSIG et vérifier les flags DNSSEC. La présence du flag ad a confirmé que la validation DNSSEC était réussie.
+La signature DNSSEC est bien générée sur notre zone (RRSIG visible), mais la validation complète ne fonctionne pas car :
 
+- Il manque le record DS dans la zone parente ephec-ti.be, empêchant une validation complète par les résolveurs.
+
+- Ce comportement est attendu, car notre professeure a demandé uniquement de générer le record DS, sans l'ajouter à la zone parente 
+En résumé, la signature fonctionne, mais la chaîne de confiance n'est pas complète, ce qui empêche l'apparition du flag ```ad``` dans ```dig```.
 
 ![image](https://github.com/user-attachments/assets/c9128e61-df00-4cd1-8b1f-8a45e7a3bd29)
 - DNSViz : Le test a confirmé que la chaîne de confiance était correcte jusqu'à ma zone, mais il y avait un avertissement pour l'absence du record DS dans la zone parente.
