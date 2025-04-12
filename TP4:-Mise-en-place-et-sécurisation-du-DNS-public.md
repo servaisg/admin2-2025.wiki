@@ -114,7 +114,17 @@ Faites le bilan de la validation :
 named-checkconf /bind-config/named.conf
 named-checkzone l1-8.ephec-ti.be /bind-config/l1-8.zone
 ```
+Nous avons utilisé les outils `named-checkconf` et `named-checkzone` pour valider la syntaxe des fichiers. Ces tests garantissent que la configuration ne contient pas d’erreurs de forme :
+![cmd_7teX5EBlEr](https://github.com/user-attachments/assets/1f088dae-64da-4b16-9554-da8a3956dbda)
+Puis nous avons testé si notre serveur répond bien aux requêtes avec :  
+```dig @localhost www.l1-8.ephec-ti.be```  
+![cmd_JlprLZ4Jmx](https://github.com/user-attachments/assets/b26ae61c-968f-4d67-893d-ac885a462408)
+Le serveur renvoie bien l’adresse IP définie dans notre zone DNS, preuve qu’il fonctionne comme serveur autoritaire.  
 
+Conclusion:  
+- La validation syntaxique avec named-checkconf et named-checkzone permet de s’assurer que les fichiers sont valides mais ne suffit pas.
+
+- La validation avec dig permet de tester le comportement réel du serveur et de vérifier qu’il répond bien aux requêtes.
 - Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ? 
 Les commandes ne retournent pas d’erreurs → nos fichiers sont corrects. 
 - Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
