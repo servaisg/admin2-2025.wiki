@@ -51,6 +51,7 @@ Client Ubuntu → Wireshark → VPS
 - Conclusion : DNSSEC échoue car la zone n'est pas signée
 
 - Trace Wireshark :
+
 ![Wireshark_EV1zfVAPSR](https://github.com/user-attachments/assets/a6ee116f-5bd2-43fc-8d48-4e40c303495e)
 
 ### ***Symptôme 1***
@@ -93,6 +94,7 @@ sudo docker restart dns
 1. Commande : ```dig +dnssec l1-8.ephec-ti.be```
 
   - Résultat attendu : affichage des enregistrements RRSIG
+
 ![cmd_keGwQ0kIec](https://github.com/user-attachments/assets/0990e8a9-8aa1-4c9e-8b99-c3b58868348b)
 
 
@@ -107,5 +109,6 @@ sudo docker restart dns
 3. Wireshark : ```filtre dns.qry.name == "l1-8.ephec-ti.be"```
 
   - Résultat attendu : réponse DNS normale avec réussite
+
 ![Wireshark_EdKIV5fai3](https://github.com/user-attachments/assets/17575b60-7c18-44e8-bcdf-f8450f0b287f)
 
