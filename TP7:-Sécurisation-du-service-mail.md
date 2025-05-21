@@ -65,13 +65,20 @@ docker exec -it mailserver setup config dkim
 
   - Vérification : ports ouverts, enregistrements MX, SPF, DKIM, DMARC OK
 
-- ***Montrez le résultat de cette première évaluation du service mail avec MXToolbox.***     
+- ***Montrez le résultat de cette première évaluation du service mail avec MXToolbox.***
+     
 ![chrome_SlHVapqLOR](https://github.com/user-attachments/assets/fcca8f8e-3a35-43c6-acb3-8aef15c4bd91)
+
 ![chrome_Glhka0wDJs](https://github.com/user-attachments/assets/06a862f9-95db-43e5-8fb3-d94e3fde929d)
+
 ![chrome_oCZmB8iYTQ](https://github.com/user-attachments/assets/01919440-f4b3-4805-92af-1c601317c07a)
+
 ![chrome_fiAJFyaqc1](https://github.com/user-attachments/assets/b66d4023-0bbd-4a53-bea3-7c855bc7ad3d)
+
 ![chrome_7JIHT1y1TX](https://github.com/user-attachments/assets/448b5761-e13d-4829-a76a-0990d0768504)
+
 ![chrome_0UqciXSKtw](https://github.com/user-attachments/assets/f8ab2905-9107-4585-89aa-bc5168a8fa48)
+
 ![chrome_pJ2KM1lTPL](https://github.com/user-attachments/assets/a29476e3-c309-4fb8-8d3c-b5b6cfe7eede)
 
 
@@ -115,6 +122,7 @@ Wireshark:
 - **Port 993** : le chiffrement TLS commence dès le premier paquet (TLS implicite), aucune commande IMAP n'est visible en clair.
 
 Cela confirme que le chiffrement TLS est bien en place pour l'envoi et la réception des emails.
+
 ![Wireshark_86D6dzdMlP](https://github.com/user-attachments/assets/6d85f8a0-8cc7-44cc-9c5d-4cd4d27e5ecc)
 
 ### Bonus
@@ -132,17 +140,23 @@ Documentez les éventuels bonus mis en place.
 - PTR : Résout bien vers le FQDN 
     
 ![chrome_pJ2KM1lTPL](https://github.com/user-attachments/assets/b85afd33-707c-458c-960e-dfdce7cbf84a)
+
 Les enregistrements sont bien alignés. L’adresse IP publique 54.36.183.245 correspond bien à l’enregistrement A de mail.l1-8.ephec-ti.be, et la résolution inverse PTR fonctionne également, ce qui est essentiel pour la réputation du serveur mail.
 ### 2.2.2. SPF
 
 - ***Documentez et commentez le résultat MXToolbox de cette étape.***  
+
 ![image](https://github.com/user-attachments/assets/e85efd56-d679-41fb-8c83-86fa8c1429c2)
+
 - mx : seuls les serveurs listés dans les enregistrements MX sont autorisés à envoyer des mails.  
 Ce record protège efficacement contre l'usurpation d’identité (spoofing). Il est simple et strict, ce qui est recommandé.
 - ```-all``` : tous les autres sont rejetés.
-- ***Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure.***    
+- ***Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure.***   
+
 ![image](https://github.com/user-attachments/assets/ec563acc-e857-4f4d-80e1-6d373373ec2b)
+
 ![image](https://github.com/user-attachments/assets/fc175d34-6210-49ed-9ef7-0a1bc06f2648)
+
 Le mail a bien été recu comme on peut voir sur les screen ci-dessus.
 
 ### 2.2.3. DKIM
@@ -173,10 +187,14 @@ docker compose restart mailserver
 
 - Valeur : v=DKIM1; k=rsa; p=MIIBIjANB...
 - ***Validez cette configuration en montrant un en-tête de mail***
+
 ![thunderbird_90FsVdJaAD](https://github.com/user-attachments/assets/5c8a193b-ee19-45b7-8ebb-6d25e67b6e55)
+
 Dans Thunderbird, on voit bien dans les messages envoyés que l'email a été envoyé depuis user1@l1-8.ephec-ti.be vers l’adresse générée par DKIMValidator : o2yewku1uuqn2k@dkimvalidator.com.  
-- ***Montrez et commentez le résultat de l'analyse DKIM Validator.***   
+- ***Montrez et commentez le résultat de l'analyse DKIM Validator.***
+   
 ![image](https://github.com/user-attachments/assets/d3f150d2-d58e-418e-95b7-1551d0f9af6b)
+
 On voit bien dans le message retourné par DKIMValidator que l’en-tête DKIM-Signature est présent.
 La signature DKIM est correctement ajoutée aux mails sortants, et les outils de validation confirment son bon fonctionnement.
 ### 2.2.4. DMARC
@@ -223,10 +241,14 @@ Le filtrage antispam a été activé via la variable ```ENABLE_SPAMASSASSIN=1```
 
 Ce système est complété par Amavis, activé avec ```ENABLE_AMAVIS=1```, qui permet d’interfacer SpamAssassin au serveur de mail.
 - ***Validez son fonctionnement via la réception d'un email valide***
+
 ![image](https://github.com/user-attachments/assets/7d13a7c5-5442-468e-9592-6ec460912a89)
+
 Un mail classique a été envoyé depuis une adresse externe (Outlook EPHEC). Le message est bien arrivé dans la boîte de réception et n’a pas été marqué comme spam, preuve que le filtrage ne bloque pas les mails légitimes.  
 - ***Validez son fonctionnement via la réception d'un email suspect***  
+
 ![image](https://github.com/user-attachments/assets/36aba141-2827-41ff-9f0a-bca3916bdf69)
+
 Un mail de test avec des caractéristiques typiques de spam a été reçu, et celui-ci a bien été détecté comme spam par SpamAssassin.
 # 3. Serveur mail secondaire (bonus)
 Si vous avez mis en place un serveur mail secondaire, documentez la configuration choisie.  
