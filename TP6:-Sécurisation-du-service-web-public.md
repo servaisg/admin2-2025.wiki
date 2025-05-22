@@ -870,7 +870,7 @@ Le navigateur a un probléme avec notre certificat comme les info envoyé ne son
 
 ### 4.1.2. Configuration de Nginx en HTTPS pour le virtualhost ```www```
 
-- Documentez la configuration en HTTPS de nginx.  Montrez via des screenshots bien choisi qu'elle est fonctionnelle.  
+#### Documentez la configuration en HTTPS de nginx.  Montrez via des screenshots bien choisi qu'elle est fonctionnelle.  
 
 nginx.conf :
 ```
@@ -958,19 +958,58 @@ Changement du docker-compose.yml :
 docker exec -it nginx-dyn certbot --nginx -d www.l1-8.ephec-ti.be
 ```
 
-{: .question}
+Pour prouvez que nous avons un certifact let's encrypt :
+
+```
+dnsadmin@vps-1b3ffdfe:~/tp6-secu$ sudo openssl x509 -noout -text -in ./letsencrypt/live/www.l1-8.ephec-ti.be/fullchain.pem | head -n 20
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            05:ef:6d:e5:ef:d5:68:52:a5:0b:7b:6f:2f:78:8e:c6:df:db
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: C = US, O = Let's Encrypt, CN = R10
+        Validity
+            Not Before: Apr  4 15:50:58 2025 GMT
+            Not After : Jul  3 15:50:57 2025 GMT
+        Subject: CN = www.l1-8.ephec-ti.be
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:ca:4c:3d:75:cd:07:38:03:3d:83:d7:e2:4b:19:
+                    96:18:52:12:b0:17:bd:03:71:57:4f:97:93:80:05:
+                    bc:ab:ae:74:86:bb:cd:d4:43:eb:05:c1:f3:b0:07:
+                    9d:b4:5d:91:73:80:79:7c:ae:93:f1:93:02:ed:f6:
+                    69:fc:c6:36:70:9c:fb:98:31:83:94:8f:5e:42:22:
+```
+
+### Question
 >1. Examinez les logs dans le fichier ```/var/log/letsencrypt/letsencrypt.log```
 	- Trouvez les trois challenges ACME proposés par let's encrypt, et le token utilisé 
 	- Trouvez la configuration nginx temporaire utilisée par certbot pour répondre au challenge
 	- Quelle est l'URL où se trouve le token sur votre serveur nginx? 
 	- Voyez-vous le certificat reçu? De combien de parties se compose-t-il? 
 	- Où sont stockés les fichiers du certificat et de la clé privée générées par ```certbot```?
+
+a
+
 >2. Vérifiez votre configuration ```nginx```: qu'est ce qui a changé? 
+
+b
+
 >3. Vérifiez si votre site web possède à présent un certificat signé par Let's Encrypt et s'il est accepté par votre navigateur
+
+c
+
 >4. Examinez le certificat reçu avec l'outil OpenSSL, et identifiez les champs indiquant la signature du CA. 
+
+d
+
 >5. Vérifiez également le statut HTTPS du second Virtual Host : ```blog.lx-y.ephec-ti.be```.  Que se passe-t-il?  Comment pouvez-vous corriger ça ?
 
-5. Pour le blog j'ai utiliser ce commande ci :
+Comme le blog n'a pas encore un certificat let's encrypt nous allons simplement utiliser ce commande ci pour blog :
+
 ```
 docker exec -it nginx-dyn certbot --nginx -d blog.l1-8.ephec-ti.be
 ``` 
