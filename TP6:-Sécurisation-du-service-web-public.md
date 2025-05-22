@@ -1,6 +1,7 @@
 # TP6 : Sécurisation du service web public
 
 Noms des auteurs :  Gaspard Servais
+
 Date de réalisation : 29.03.2025
 
 # 2. Sécurisation serveur
@@ -100,7 +101,7 @@ Nous utilisons un port non-standard pour réduire drastiquement les tentatives d
 
 ## 3.1. Isolation de la base de données
 
-- Documentez ici les modifications effectuées sur votre infrastructure pour isoler la base de données.
+### Documentez ici les modifications effectuées sur votre infrastructure pour isoler la base de données.
 
 schéma d'isolation de la base de données et structure des conteneurs
 
@@ -125,7 +126,7 @@ service nginx-dyn:
         - dmz
 ```
 
-- Etablissez une procédure de validation de l'isolation de la base de données. 
+### Etablissez une procédure de validation de l'isolation de la base de données. 
  
 Réseau tp6-secu_db_net :
 
