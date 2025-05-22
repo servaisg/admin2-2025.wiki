@@ -7,8 +7,6 @@ Date de réalisation : 29.03.2025
 
 Documentez et faites le point ici sur l'état de sécurisation de votre serveur.  
 
-## Hardening
-
 ### Mise à jour des logiciels et dépendances :
 ```sudo apt update && sudo apt upgrade -y```
 
@@ -16,21 +14,87 @@ Documentez et faites le point ici sur l'état de sécurisation de votre serveur.
 ```sudo apt purge nom_du_paquet```
 
 ### Vérification des ports ouverts :
+Ici nous pouvons voir les ports qui sont ouverts.
+
 ```sudo netstat -tuln```
 
-### Outils de protection fail2bain:
+**Output :**
 ```
-  sudo apt install fail2ban
-  sudo systemctl enable fail2ban
-  sudo systemctl start fail2ban
-  sudo nano /etc/fail2ban/jail.local #changed to 30 seconds jailtime
-  sudo systemctl restart fail2ban
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State
+tcp        0      0 0.0.0.0:53              0.0.0.0:*               LISTEN
+tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN
+tcp        0      0 0.0.0.0:2222            0.0.0.0:*               LISTEN
+tcp        0      0 0.0.0.0:443             0.0.0.0:*               LISTEN
+tcp6       0      0 :::53                   :::*                    LISTEN
+tcp6       0      0 :::80                   :::*                    LISTEN
+tcp6       0      0 :::2222                 :::*                    LISTEN
+tcp6       0      0 :::2377                 :::*                    LISTEN
+tcp6       0      0 :::443                  :::*                    LISTEN
+tcp6       0      0 :::7946                 :::*                    LISTEN
+udp        0      0 0.0.0.0:4789            0.0.0.0:*
+udp        0      0 0.0.0.0:53              0.0.0.0:*
+udp        0      0 54.36.183.245:68        0.0.0.0:*
+udp6       0      0 :::7946                 :::*
+udp6       0      0 :::53                   :::*
+```
+### mettre en place des outils de protection tels que des firewalls ou Fail2Ban
+
+#### Firewall (ufw) :
+Avec cette commande nous pouvons voir quelle ports sont permis par le firewall.
+
+```sudo ufw status```
+
+**Output :**
+
+```
+dnsadmin@vps-1b3ffdfe:~/tp6-secu$ sudo ufw status
+Status: active
+
+To                         Action      From
+--                         ------      ----
+2222/tcp                   ALLOW       Anywhere
+80/tcp                     ALLOW       Anywhere
+443/tcp                    ALLOW       Anywhere
+53                         ALLOW       Anywhere
+53/udp                     ALLOW       Anywhere
+53/tcp                     ALLOW       Anywhere
+2377/tcp                   ALLOW       Anywhere                   # Docker Swarm Manager Join
+7946/tcp                   ALLOW       Anywhere                   # Docker Swarm Node Communication (TCP)
+7946/udp                   ALLOW       Anywhere                   # Docker Swarm Node Communication (UDP)
+4789/udp                   ALLOW       Anywhere                   # Docker Swarm Overlay Network
+2222/tcp (v6)              ALLOW       Anywhere (v6)
+80/tcp (v6)                ALLOW       Anywhere (v6)
+443/tcp (v6)               ALLOW       Anywhere (v6)
+53 (v6)                    ALLOW       Anywhere (v6)
+53/udp (v6)                ALLOW       Anywhere (v6)
+53/tcp (v6)                ALLOW       Anywhere (v6)
+2377/tcp (v6)              ALLOW       Anywhere (v6)              # Docker Swarm Manager Join
+7946/tcp (v6)              ALLOW       Anywhere (v6)              # Docker Swarm Node Communication (TCP)
+7946/udp (v6)              ALLOW       Anywhere (v6)              # Docker Swarm Node Communication (UDP)
+4789/udp (v6)              ALLOW       Anywhere (v6)              # Docker Swarm Overlay Network
 ```
 
-### au niveau de la couche intermédiaire (Docker Engine) : assurez-vous d’utiliser une version à jour:
+#### Outils de protection fail2ban:
+```sudo systemctl status fail2ban```
+
+**Output :**
+
 ```
-docker version
+fail2ban.service - Fail2Ban Service
+     Loaded: loaded (/lib/systemd/system/fail2ban.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2025-05-22 20:04:40 UTC; 2min 53s ago
+       Docs: man:fail2ban(1)
+   Main PID: 1500768 (fail2ban-server)
+      Tasks: 5 (limit: 2291)
+     Memory: 40.4M
+        CPU: 457ms
+     CGroup: /system.slice/fail2ban.service
+             └─1500768 /usr/bin/python3 /usr/bin/fail2ban-server -xf start
 ```
+### Connection SSH 
+
+Nous utilisons un port non-standard pour réduire drastiquement les tentatives d'attaque automatisées qui ciblent uniquement le port par défaut.
 
 # 3. Sécurisation des données
 
