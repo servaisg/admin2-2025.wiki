@@ -2,10 +2,6 @@
 
 Noms des auteurs :  Gaspard Servais
 
-Date de réalisation : 29.03.2025# TP6 : Sécurisation du service web public
-
-Noms des auteurs :  Gaspard Servais
-
 Date de réalisation : 29.03.2025
 
 # 2. Sécurisation serveur
