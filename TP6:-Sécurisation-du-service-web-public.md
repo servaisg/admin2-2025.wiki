@@ -102,9 +102,16 @@ Nous utilisons un port non-standard pour réduire drastiquement les tentatives d
 
 - Documentez ici les modifications effectuées sur votre infrastructure pour isoler la base de données.
 
+schéma d'isolation de la base de données et structure des conteneurs
+
+![image](https://github.com/user-attachments/assets/8d83145a-9599-4e8b-a9ec-19986ea55dae)
+
+Source : https://epheclln.github.io/admin-II/tps/TP6.html - 3.1. Isolation de la base de données
+
+Pour l'isolation réseau, les modifications suivantes ont été apportées dans notre docker-compose :
+
 ```nano ~/tp6-secu/docker-compose.yml```
 
-Ajouter cettes lignes :
 ```
 service mariadb: 
     networks: 
@@ -120,11 +127,53 @@ service nginx-dyn:
 
 - Etablissez une procédure de validation de l'isolation de la base de données. 
  
-Connectivité entre php & db :
-```docker exec -it php-fpm ping mariadb```
+Réseau tp6-secu_db_net :
 
-Connectivité entre nginx & db :
-```docker exec -it nginx-dyn ping mariadb```
+```docker network inspect tp6-secu_db_net```
+
+```
+...
+        "Containers": {
+            "c90979332a282b913e9b1ee0242aab470c249691b4e84a2d71e595a61853814e": {
+                "Name": "php-fpm",
+                "EndpointID": "360f207a33d40f65b794d42f87f9b80eaec1d91698ab1336d45aa88a7c6e6374",
+                "MacAddress": "fe:e1:83:5c:d9:36",
+                "IPv4Address": "172.21.0.3/16",
+                "IPv6Address": ""
+            },
+            "ff25d950d89c9f7b631c856abf90a8e3e5f99f30596f4d0aae45e9a72e17a403": {
+                "Name": "mariadb",
+                "EndpointID": "c5f82ad89d664d21cfded91e257a352049ed958838affaf080da783ec37851b4",
+                "MacAddress": "2a:13:d9:6a:a4:c6",
+                "IPv4Address": "172.21.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+...
+```
+
+Réseau tp6-secu_dmz :
+
+```
+...
+        "Containers": {
+            "478ae38659a5f9372d20cb30826864ab25a69953eb0d878fc731978d50df37c8": {
+                "Name": "nginx-dyn",
+                "EndpointID": "0e0cc1733608cf453757d47a7106e55840421d4064bb4c4a52a163c73dfabb7f",
+                "MacAddress": "0e:2c:71:a2:ac:d9",
+                "IPv4Address": "172.22.0.3/16",
+                "IPv6Address": ""
+            },
+            "c90979332a282b913e9b1ee0242aab470c249691b4e84a2d71e595a61853814e": {
+                "Name": "php-fpm",
+                "EndpointID": "3746e4da37fe5a0445f0affcec5002328c7a467d961de652b3477919abd7e46e",
+                "MacAddress": "46:01:6a:79:ab:fa",
+                "IPv4Address": "172.22.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+...
+```
 
 ## 3.2. Configuration d'un utilisateur non privilégié
 
