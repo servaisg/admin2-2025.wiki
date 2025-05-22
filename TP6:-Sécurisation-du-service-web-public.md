@@ -218,7 +218,7 @@ PING 172.21.0.2 (172.21.0.2) 56(84) bytes of data.
 
 ## 3.2. Configuration d'un utilisateur non privilégié
 
-- Documentez les modifications effectuées :
+### Documentez les modifications effectuées :
 
 Création du fichier init.sql
 ```nano ~/tp5-web/init.sql```
@@ -293,7 +293,39 @@ $db_name = getenv("DB_NAME");
 // Connexion
 $mysqli = new mysqli($db_host, $db_user, $db_pass, $db_name);
 ```
-- Proposez une procédure de validation du fait que le serveur web ne peut pas effectuer d'opération dangereuse sur la DB. 
+### Proposez une procédure de validation du fait que le serveur web ne peut pas effectuer d'opération dangereuse sur la DB. 
+
+Tester sur la db les droits du wt-user qui peut faire des SELECT mais pas des INSERT.
+
+```
+aurelien@vps-1b3ffdfe:~$ docker exec -it mariadb sh
+# mysql -h localhost -u wt-user -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 61
+Server version: 10.6.21-MariaDB-ubu2004 mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> USE woodytoys
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Database changed
+MariaDB [woodytoys]> SELECT * FROM articles;
++----+-----------------+-------------------+
+| id | titre           | contenu           |
++----+-----------------+-------------------+
+|  1 | Premier article | Ceci est un test. |
++----+-----------------+-------------------+
+1 row in set (0.001 sec)
+
+MariaDB [woodytoys]> INSERT INTO articles(titre, contenu) VALUES ('deuxieme article', 'Ceci est un autre test');
+ERROR 1142 (42000): INSERT command denied to user 'wt-user'@'localhost' for table `woodytoys`.`articles`
+MariaDB [woodytoys]>
+```
 
 ## 3.3.  Backup de la DB
 
