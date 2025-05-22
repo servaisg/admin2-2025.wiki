@@ -178,18 +178,7 @@ Réseau tp6-secu_dmz :
 
 ### Etablissez une procédure de validation de l'isolation de la base de données. 
 
-Nous allons nous connecter sur le container nginx-dyn et envoyer un ping vers mariadb. Le ping doit échouer.
-
-```
-aurelien@vps-1b3ffdfe:~$ docker exec -it nginx-dyn sh
-# ping mariadb
-ping: mariadb: Name or service not known
-# ping 172.21.0.2
-PING 172.21.0.2 (172.21.0.2) 56(84) bytes of data.
-^C
---- 172.21.0.2 ping statistics ---
-7 packets transmitted, 0 received, 100% packet loss, time 6144ms
-```
+Nous allons nous connecter sur le container php-fpm et envoyer un ping vers mariadb et nginx-dyn. Les deux pings devraient être réussis.
 
 ```
 aurelien@vps-1b3ffdfe:~$ docker exec -it php-fpm sh
@@ -213,8 +202,19 @@ PING nginx-dyn (172.22.0.3) 56(84) bytes of data.
 4 packets transmitted, 4 received, 0% packet loss, time 3005ms
 rtt min/avg/max/mdev = 0.071/0.141/0.209/0.048 ms
 ```
-Nous allons nous connecter sur 
 
+Nous allons nous connecter sur le container nginx-dyn et envoyer un ping vers mariadb. Le ping doit échouer.
+
+```
+aurelien@vps-1b3ffdfe:~$ docker exec -it nginx-dyn sh
+# ping mariadb
+ping: mariadb: Name or service not known
+# ping 172.21.0.2
+PING 172.21.0.2 (172.21.0.2) 56(84) bytes of data.
+^C
+--- 172.21.0.2 ping statistics ---
+7 packets transmitted, 0 received, 100% packet loss, time 6144ms
+```
 
 ## 3.2. Configuration d'un utilisateur non privilégié
 
