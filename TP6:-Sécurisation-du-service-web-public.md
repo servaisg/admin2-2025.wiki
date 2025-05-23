@@ -498,11 +498,11 @@ Certificate:
 
 ### Question
 >1.Examinez les logs dans le fichier ```/var/log/letsencrypt/letsencrypt.log```
->1.1. Trouvez les trois challenges ACME proposés par let's encrypt, et le token utilisé 
->1.2. Trouvez la configuration nginx temporaire utilisée par certbot pour répondre au challenge
->1.3. Quelle est l'URL où se trouve le token sur votre serveur nginx? 
->1.4. Voyez-vous le certificat reçu? De combien de parties se compose-t-il? 
->1.5. Où sont stockés les fichiers du certificat et de la clé privée générées par ```certbot```?
+* Trouvez les trois challenges ACME proposés par let's encrypt, et le token utilisé 
+* Trouvez la configuration nginx temporaire utilisée par certbot pour répondre au challenge
+* Quelle est l'URL où se trouve le token sur votre serveur nginx? 
+* Voyez-vous le certificat reçu? De combien de parties se compose-t-il? 
+* Où sont stockés les fichiers du certificat et de la clé privée générées par ```certbot```?
 
 Avec la commande ```/var/log/letsencrypt/letsencrypt.log``` j'ai obtenu pes logs qui sont plus que 3000 lignes longues et même en donnant les log au gemini, gemini n'est pas capable à répondre a ces questions.
 
@@ -512,7 +512,7 @@ Lorsqu'un certificat est obtenu, l'outil modifie automatiquement la configuratio
 
 >3. Vérifiez si votre site web possède à présent un certificat signé par Let's Encrypt et s'il est accepté par votre navigateur
 
-ADD PICTURE HERE
+![image](https://github.com/user-attachments/assets/9ed2f415-6b64-4a8d-af45-f800062ac024)
 
 >4. Examinez le certificat reçu avec l'outil OpenSSL, et identifiez les champs indiquant la signature du CA. 
 
