@@ -15,7 +15,7 @@ Documentez et faites le point ici sur l'état de sécurisation de votre serveur.
 ```sudo apt purge nom_du_paquet```
 
 ### Vérification des ports ouverts :
-Ici nous pouvons voir les ports qui sont ouverts.
+Ici nous pouvons voir les ports qui sont ouverts. Les ports qui sont ouvert sont les ports qu'on a besoin pour DNS, HTTP/s, SSH et docker swarm.
 
 ```sudo netstat -tuln```
 
@@ -42,7 +42,7 @@ udp6       0      0 :::53                   :::*
 ### mettre en place des outils de protection tels que des firewalls ou Fail2Ban
 
 #### Firewall (ufw) :
-Avec cette commande nous pouvons voir quelle ports sont permis par le firewall.
+Avec cette commande nous pouvons voir quels ports sont permis par le firewall. Ici encore une fois le ufw permet access pour les services qu'on utilise en ce moment. 23/05/25
 
 ```sudo ufw status```
 
@@ -93,7 +93,7 @@ fail2ban.service - Fail2Ban Service
      CGroup: /system.slice/fail2ban.service
              └─1500768 /usr/bin/python3 /usr/bin/fail2ban-server -xf start
 ```
-### Connection SSH 
+### Connexion SSH 
 
 Nous utilisons un port non-standard pour réduire drastiquement les tentatives d'attaque automatisées qui ciblent uniquement le port par défaut.
 
@@ -349,7 +349,7 @@ docker logs mariadb
 
 ### 4.1.1. Génération du certificat auto-signé avec OpenSSL
 
-Commandes donné dans le TP :
+Commandes données dans le TP :
 
 ```sudo openssl req -nodes -newkey rsa:4096 -keyout certificate/nginx-selfsigned.key -out certificate/nginx-selfsigned.csr```
 
@@ -423,7 +423,7 @@ server {
 
 ### Documentez et prouvez la mise en place du certificat let's Encrypt sur vos virtuals hosts.  
 
-J'ai eu des problémes avec l'image nginx que j'utilise, ChatGPT m'a proposé d'utiliser ce nginx.Dockerfile :
+J'ai eu des problèmes avec l'image nginx que j'utilise, ChatGPT m'a proposé d'utiliser ce nginx.Dockerfile :
 
 ```
 FROM debian:bullseye
@@ -497,26 +497,26 @@ Certificate:
 ```
 
 ### Question
->1. Examinez les logs dans le fichier ```/var/log/letsencrypt/letsencrypt.log```
-	- Trouvez les trois challenges ACME proposés par let's encrypt, et le token utilisé 
-	- Trouvez la configuration nginx temporaire utilisée par certbot pour répondre au challenge
-	- Quelle est l'URL où se trouve le token sur votre serveur nginx? 
-	- Voyez-vous le certificat reçu? De combien de parties se compose-t-il? 
-	- Où sont stockés les fichiers du certificat et de la clé privée générées par ```certbot```?
+>1.Examinez les logs dans le fichier ```/var/log/letsencrypt/letsencrypt.log```
+>1.1. Trouvez les trois challenges ACME proposés par let's encrypt, et le token utilisé 
+>1.2. Trouvez la configuration nginx temporaire utilisée par certbot pour répondre au challenge
+>1.3. Quelle est l'URL où se trouve le token sur votre serveur nginx? 
+>1.4. Voyez-vous le certificat reçu? De combien de parties se compose-t-il? 
+>1.5. Où sont stockés les fichiers du certificat et de la clé privée générées par ```certbot```?
 
-a
+Avec la commande ```/var/log/letsencrypt/letsencrypt.log``` j'ai obtenu pes logs qui sont plus que 3000 lignes longues et même en donnant les log au gemini, gemini n'est pas capable à répondre a ces questions.
 
 >2. Vérifiez votre configuration ```nginx```: qu'est ce qui a changé? 
 
-b
+Lorsqu'un certificat est obtenu, l'outil modifie automatiquement la configuration de notre nginx. Ajout d'écoute HTTPS et la clé SSL.
 
 >3. Vérifiez si votre site web possède à présent un certificat signé par Let's Encrypt et s'il est accepté par votre navigateur
 
-c
+ADD PICTURE HERE
 
 >4. Examinez le certificat reçu avec l'outil OpenSSL, et identifiez les champs indiquant la signature du CA. 
 
-d
+C'est le champ "Algorithm signature".
 
 >5. Vérifiez également le statut HTTPS du second Virtual Host : ```blog.lx-y.ephec-ti.be```.  Que se passe-t-il?  Comment pouvez-vous corriger ça ?
 
