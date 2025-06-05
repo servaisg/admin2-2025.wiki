@@ -11,7 +11,8 @@ Voici le schéma représentant l'infrastrucuture réseau:
   4.3 Service Web  
 ### 4.1.1 Identifications des biens  
 **Biens Physiques:** (importance)    
-- Serveur VPS (Haute)
+- Serveur VPS (Haute)  
+
 **Biens Logiques:** (importance)    
 - Accès SSH (Haute)  
 - Zone DNS (Haute)  
@@ -19,7 +20,8 @@ Voici le schéma représentant l'infrastrucuture réseau:
 - Mails envoyés/recus (Haute)  
 - Certificat TLS/SSL (Moyenne)  
 - Code des sites web (Basse)  
-- Service Web (Basse)
+- Service Web (Basse)  
+
 **Biens Immatériel:** (importance)  
 - Comptes utilisateurs (Haute)  
 - Réputation de l'organisation (Haute)  
@@ -67,28 +69,28 @@ Voici le schéma représentant l'infrastrucuture réseau:
 - volumes Docker
 
 ### 4.1.5 Gestion des risques résiduels et procédures de détection/réaction/récupération
-1. Réaction aux incidents
-  1.1 **RPO**: 1 jours (pour les backups)
-  1.2 **RTO**: 4 à 6 heures (restaurer une sauvegarde)
-  1.3 **Backups**: pour les fichiers critiques
-  1.4 **Alertes**: Fail2ban envoie des mails si il y a tentative d'intrusion
-  1.5 **Documentation d'urgence**: README pour décrire les étapes de restauration
+1. Réaction aux incidents  
+  1.1 **RPO**: 1 jours (pour les backups)  
+  1.2 **RTO**: 4 à 6 heures (restaurer une sauvegarde)  
+  1.3 **Backups**: pour les fichiers critiques  
+  1.4 **Alertes**: Fail2ban envoie des mails si il y a tentative d'intrusion  
+  1.5 **Documentation d'urgence**: README pour décrire les étapes de restauration  
 
 2. Détection
-  2.1 **Fail2ban**: pour détecter et bloquer les attaques SSH
-  2.2 **logs** : surveiller les logs
-  2.3 **DNS**: surveiller grace a des commandes
-3. Réaction
-  3.1 Fermeture temporair des ports
-  3.2 Verifier les conteneurs
-  3.3 Changer le MDP
-  3.4 Arrêt des services concernés
-  3.5 Backups des fichiers
-  3.6 redéploiement du conteneur
-4. Récupération
-  4.1 VPS inacessible: restauration sur un VPS Alternatif
-  4.2 Perte de donnée: Utiliser les backups
-  4.3 Parler avec les collègues pour une reprise rapide
+  2.1 **Fail2ban**: pour détecter et bloquer les attaques SSH  
+  2.2 **logs** : surveiller les logs  
+  2.3 **DNS**: surveiller grace a des commandes  
+3. Réaction  
+  3.1 Fermeture temporair des ports  
+  3.2 Verifier les conteneurs  
+  3.3 Changer le MDP  
+  3.4 Arrêt des services concernés  
+  3.5 Backups des fichiers  
+  3.6 redéploiement du conteneur  
+4. Récupération  
+  4.1 VPS inacessible: restauration sur un VPS Alternatif  
+  4.2 Perte de donnée: Utiliser les backups  
+  4.3 Parler avec les collègues pour une reprise rapide  
 ### 4.1.6 Amélioration continue
 1. **vulnérabilités connues**
 2. **Suivre les mises a jour de sécurité des services qu'on utilise**
