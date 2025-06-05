@@ -119,6 +119,7 @@ docker service ls
 ID             NAME      MODE         REPLICAS   IMAGE                       PORTS
 ehnithrafp3x   web       replicated   2/2        gaspardservais/nginx2:1.0   *:8080->80/tcp
 ```
+
 ## Structure du Cluster
 
 ```
@@ -132,7 +133,7 @@ VPS 3 - Manager
 
 - Comment changer le type d'un node? 
 
-````
+```
 docker node promote <NODE>
 docker node demote <NODE>
 ```
