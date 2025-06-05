@@ -35,17 +35,18 @@ Voici le schéma représentant l'infrastrucuture réseau:
 **Mails envoyés/reçus** (Confidentialité): pas de chiffrement contenu --> Interception de mails
 **Réputation de l’organisation** (Tous):  détection d'intrusion, mauvais logs --> Perte de confiance
 ### 4.1.3 Analyse des risques
-| Menace                                          | Probabilité | Impact | Estimation du risque | Contre-mesure proposée                                      |
-|--------------------------------------------------|-------------|--------|-----------------------|--------------------------------------------------------------|
-| Accès SSH non autorisé (brute force)            | Moyenne     | Fort   | Élevé                | Port non standard, mot de passe fort, Fail2ban, clé SSH     |
-| Spoofing DNS / zone corrompue                   | Moyenne     | Fort   | Élevé                | Activation DNSSEC, permissions restreintes sur fichiers     |
-| Fuite de mails sensibles                        | Faible      | Fort   | Moyen                | SMTP sécurisé (TLS), SPF, DKIM, DMARC                       |
-| Injection SQL sur le site web                   | Moyenne     | Moyen  | Moyen                | Validation des entrées, préparation des requêtes            |
-| Perte de données (erreur humaine ou panne VPS)  | Moyenne     | Fort   | Élevé                | Sauvegarde automatique hors VPS, réplication éventuelle     |
-| Site web indisponible (DoS)                     | Faible      | Moyen  | Faible               | Reverse proxy, limitation de requêtes (rate limit)          |
-| Défacement ou altération de site                | Moyenne     | Moyen  | Moyen                | Mise à jour régulière, droits d’écriture restreints         |
-| Usurpation de comptes utilisateurs              | Moyenne     | Fort   | Élevé                | Hash des mots de passe, mot de passe fort, logs & alertes   |
-| Perte de réputation suite à faille publique     | Moyenne     | Fort   | Élevé                | Surveillance des logs, publication responsable, patch rapide|
+## 🧮 4.1.3 – Analyse des risques
+
+| Menace                        | Probabilité | Impact | Estimation du risque | Contre-mesure proposée                                                  |
+|-------------------------------|-------------|--------|-----------------------|---------------------------------------------------------------------------|
+| Attaque DDoS                 | Faible      | Moyen  | Faible                | Reverse proxy, limite de requêtes (rate limiting), Cloudflare éventuel   |
+| Brute force SSH              | Moyenne     | Fort   | Élevé                | Port non standard, fail2ban, désactiver root login, authentification par clé |
+| Spoofing DNS                 | Moyenne     | Fort   | Élevé                | DNSSEC activé, fichiers de zone en lecture seule, vérification DNS       |
+| Vol de données               | Moyenne     | Fort   | Élevé                | Droits restreints, base de données sécurisée, pas de credentials en clair |
+| Injection de code malveillant| Moyenne     | Moyen  | Moyen                | Filtrage des inputs, mises à jour régulières, sécurité PHP/Web           |
+| Vol de session utilisateur   | Moyenne     | Fort   | Élevé                | HTTPS obligatoire, tokens sécurisés, expiration des sessions             |
+| Interception de mails        | Faible      | Fort   | Moyen                | SMTP avec TLS, DKIM, SPF, DMARC                                          |
+| Perte de confiance (réputation)| Moyenne   | Fort   | Élevé                | Monitoring, réponse rapide aux incidents, transparence responsable       |
 
 
 ### 4.1.4 Contre-mesures
