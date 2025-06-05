@@ -35,7 +35,6 @@ Voici le schéma représentant l'infrastrucuture réseau:
 **Mails envoyés/reçus** (Confidentialité): pas de chiffrement contenu --> Interception de mails
 **Réputation de l’organisation** (Tous):  détection d'intrusion, mauvais logs --> Perte de confiance
 ### 4.1.3 Analyse des risques
-## 🧮 4.1.3 – Analyse des risques
 
 | Menace                        | Probabilité | Impact | Estimation du risque | Contre-mesure proposée                                                  |
 |-------------------------------|-------------|--------|-----------------------|---------------------------------------------------------------------------|
