@@ -119,6 +119,14 @@ docker service ls
 ID             NAME      MODE         REPLICAS   IMAGE                       PORTS
 ehnithrafp3x   web       replicated   2/2        gaspardservais/nginx2:1.0   *:8080->80/tcp
 ```
+## Structure du Cluster
+
+```
+DOCKER SWARM CLUSTER
+VPS 1 - Manager
+VPS 2 - Manager
+VPS 3 - Manager
+```
 
 ## Réponses aux questions
 
