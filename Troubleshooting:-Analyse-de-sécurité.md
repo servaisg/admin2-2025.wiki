@@ -11,7 +11,7 @@ Voici le schéma représentant l'infrastrucuture réseau:
   4.3 Service Web  
 ### 4.1.1 Identifications des biens  
 **Biens Physiques:** (importance)    
-- Serveur VPS (Haute)    
+- Serveur VPS (Haute)
 **Biens Logiques:** (importance)    
 - Accès SSH (Haute)  
 - Zone DNS (Haute)  
@@ -19,7 +19,7 @@ Voici le schéma représentant l'infrastrucuture réseau:
 - Mails envoyés/recus (Haute)  
 - Certificat TLS/SSL (Moyenne)  
 - Code des sites web (Basse)  
-- Service Web (Basse)  
+- Service Web (Basse)
 **Biens Immatériel:** (importance)  
 - Comptes utilisateurs (Haute)  
 - Réputation de l'organisation (Haute)  
@@ -50,12 +50,12 @@ Voici le schéma représentant l'infrastrucuture réseau:
 
 ### 4.1.4 Contre-mesures
 **Contre-mesures humaines**  
-- mots de passe forts
-- utilisateur non-root
-- clé SSH
+- mots de passe forts  
+- utilisateur non-root  
+- clé SSH  
 - gestion des secrets  
-**Contre-mesures physiques**
-- fournisseur professionnel
+**Contre-mesures physiques**  
+- fournisseur professionnel  
 - données critiques
 **Contre-mesures techniques**
 - Pare-feu UFW
@@ -92,9 +92,9 @@ Voici le schéma représentant l'infrastrucuture réseau:
 ### 4.1.6 Amélioration continue
 1. **vulnérabilités connues**
 2. **Suivre les mises a jour de sécurité des services qu'on utilise**
-3. **Suivre les nouveautés en cybersécurité pour les points qui nous concernent **
+3. **Suivre les nouveautés en cybersécurité pour les points qui nous concernent**
 4. **Verification des logs**
-5. **Verifier les certificats SSL/TLS*
+5. **Verifier les certificats SSL/TLS**
 6. **Tester les backups**
 7. **Mettre a jour les règles Fail2ban**
 8. **Documentation a jourdu github**
