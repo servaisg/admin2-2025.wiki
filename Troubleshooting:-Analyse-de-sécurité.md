@@ -39,14 +39,14 @@ Voici le schéma représentant l'infrastrucuture réseau:
 
 | Menace                        | Probabilité | Impact | Estimation du risque | Contre-mesure proposée                                                  |
 |-------------------------------|-------------|--------|-----------------------|---------------------------------------------------------------------------|
-| Attaque DDoS                 | Faible      | Moyen  | Faible                | Reverse proxy, limite de requêtes (rate limiting), Cloudflare éventuel   |
-| Brute force SSH              | Moyenne     | Fort   | Élevé                | Port non standard, fail2ban, désactiver root login, authentification par clé |
-| Spoofing DNS                 | Moyenne     | Fort   | Élevé                | DNSSEC activé, fichiers de zone en lecture seule, vérification DNS       |
-| Vol de données               | Moyenne     | Fort   | Élevé                | Droits restreints, base de données sécurisée, pas de credentials en clair |
-| Injection de code malveillant| Moyenne     | Moyen  | Moyen                | Filtrage des inputs, mises à jour régulières, sécurité PHP/Web           |
+| Attaque DDoS                 | Faible      | Moyen  | Faible                | Reverse proxy, limite de requête                                        |
+| Brute force SSH              | Moyenne     | Fort   | Élevé                | Port non standard, fail2ban                                              |
+| Spoofing DNS                 | Moyenne     | Fort   | Élevé                | DNSSEC activé, fichiers de zone en lecture seule                         |
+| Vol de données               | Moyenne     | Fort   | Élevé                | Droits restreints, base de données sécurisée                             |
+| Injection de code malveillant| Moyenne     | Moyen  | Moyen                | Mises à jour régulières, sécurité PHP/Web           |
 | Vol de session utilisateur   | Moyenne     | Fort   | Élevé                | HTTPS obligatoire, tokens sécurisés, expiration des sessions             |
 | Interception de mails        | Faible      | Fort   | Moyen                | SMTP avec TLS, DKIM, SPF, DMARC                                          |
-| Perte de confiance (réputation)| Moyenne   | Fort   | Élevé                | Monitoring, réponse rapide aux incidents, transparence responsable       |
+| Perte de confiance           | Moyenne   | Fort   | Élevé                  | Monitoring, réponse rapide aux incidents, transparence                   |
 
 
 ### 4.1.4 Contre-mesures
