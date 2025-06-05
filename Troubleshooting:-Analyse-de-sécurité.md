@@ -6,7 +6,7 @@ Voici le schéma représentant l'infrastrucuture réseau:
 2. VPS Publique avec come adresse ip 54.36.183.245
 3. Pare-feu UFW
 4. Docker permet de lancées les ervice suivant:
-  4.1 Service DNS 
+   4.1 Service DNS 
   4.2 Service Mail
   4.3 Service Web
 ### 4.1.1 Identifications des biens
