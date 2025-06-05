@@ -56,9 +56,11 @@ Voici le schéma représentant l'infrastrucuture réseau:
 - utilisateur non-root  
 - clé SSH  
 - gestion des secrets  
+  
 **Contre-mesures physiques**  
 - fournisseur professionnel  
-- données critiques
+- données critiques  
+
 **Contre-mesures techniques**
 - Pare-feu UFW
 - DNSSEC
