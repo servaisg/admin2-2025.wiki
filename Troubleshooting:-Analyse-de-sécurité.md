@@ -5,35 +5,35 @@ Voici le schéma représentant l'infrastrucuture réseau:
 1. Accès SSH via le port 2222
 2. VPS Publique avec come adresse ip 54.36.183.245
 3. Pare-feu UFW
-4. Docker permet de lancées les ervice suivant:
-   4.1 Service DNS 
-  4.2 Service Mail
-  4.3 Service Web
-### 4.1.1 Identifications des biens
+4. Docker permet de lancées les ervice suivant:  
+  4.1 Service DNS  
+  4.2 Service Mail  
+  4.3 Service Web  
+### 4.1.1 Identifications des biens  
 **Biens Physiques:** (importance)    
-- Serveur VPS (Haute)  
-**Biens Logiques:** (importance)  
-- Accès SSH (Haute)
-- Zone DNS (Haute)
-- Base de données (Haute)
-- Mails envoyés/recus (Haute)
-- Certificat TLS/SSL (Moyenne)
-- Code des sites web (Basse)
-- Service Web (Basse)
-**Biens Immatériel:** (importance)
-- Comptes utilisateurs (Haute)
-- Réputation de l'organisation (Haute)
+- Serveur VPS (Haute)    
+**Biens Logiques:** (importance)    
+- Accès SSH (Haute)  
+- Zone DNS (Haute)  
+- Base de données (Haute)  
+- Mails envoyés/recus (Haute)  
+- Certificat TLS/SSL (Moyenne)  
+- Code des sites web (Basse)  
+- Service Web (Basse)  
+**Biens Immatériel:** (importance)  
+- Comptes utilisateurs (Haute)  
+- Réputation de l'organisation (Haute)  
 
 ### 4.1.2 Vulnérabilités et menaces
-**Biens/CIA(Confidentialité/Intégrité/Disponibilité)/Vulnérabilité/Menaces**
-**Serveur VPS** (Disponibilté): Accès root possible, faille dans le systeme --> DDOS
-**Accès SSH** (Confidentialité): Brute force, Port exposé --> Brute Force
-**Zone DNS** (Intégrité): Mauvaise config, absence DNSSEC --> Spoofing DNS
-**Base de données** (Confidentialité / Intégrité): Mauvaise authentification --> Vole de données
-**Code source sites web** (Intégrité): Vulnérabilités dans le code PHP, plugins non sécurisés -->Injection de code Malveillant
-**Service web** (Disponibilité): pas de rate limit --> DD0S, vol session
-**Mails envoyés/reçus** (Confidentialité): pas de chiffrement contenu --> Interception de mails
-**Réputation de l’organisation** (Tous):  détection d'intrusion, mauvais logs --> Perte de confiance
+**Biens/CIA(Confidentialité/Intégrité/Disponibilité)/Vulnérabilité/Menaces**  
+- **Serveur VPS** (Disponibilté): Accès root possible, faille dans le systeme --> DDOS  
+- **Accès SSH** (Confidentialité): Brute force, Port exposé --> Brute Force  
+- **Zone DNS** (Intégrité): Mauvaise config, absence DNSSEC --> Spoofing DNS  
+- **Base de données** (Confidentialité / Intégrité): Mauvaise authentification --> Vole de données  
+- **Code source sites web** (Intégrité): Vulnérabilités dans le code PHP, plugins non sécurisés -->Injection de code Malveillant  
+- **Service web** (Disponibilité): pas de rate limit --> DD0S, vol session  
+- **Mails envoyés/reçus** (Confidentialité): pas de chiffrement contenu --> Interception de mails  
+- **Réputation de l’organisation** (Tous):  détection d'intrusion, mauvais logs --> Perte de confiance
 ### 4.1.3 Analyse des risques
 
 | Menace                        | Probabilité | Impact | Estimation du risque | Contre-mesure proposée                                                  |
