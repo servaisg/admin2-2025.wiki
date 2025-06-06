@@ -10,7 +10,7 @@ Expliquez comment vous avez divisé votre infrastructure en différents micro-se
 
 Nous allons ajouter les micro-services MISC, ORDERS et PRODUCTS.
 
-INSER SCHEMA HERE
+![schema1](https://github.com/user-attachments/assets/87ca901b-02cd-4b4a-991d-7a5436e70614)
 
 - Qu'avez-vous dû adapter dans vos containers pour implémenter ces changements ?
 
