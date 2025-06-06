@@ -1,5 +1,6 @@
 ## 4.1 Gestion de la sécurité informatique:
-![AnalyseSécu drawio](https://github.com/user-attachments/assets/b98feda3-8418-410e-9005-dd49f68a75be)
+![AnalyseSécu drawio (1)](https://github.com/user-attachments/assets/63bfb700-e311-40c0-b272-f77807676b07)
+
 #### Explication Du schéma:
 Voici le schéma représentant l'infrastrucuture réseau:
 1. Accès SSH via le port 2222
