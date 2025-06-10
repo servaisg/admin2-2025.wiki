@@ -10,6 +10,7 @@ Voici le schéma représentant l'infrastrucuture réseau:
   4.1 Service DNS  
   4.2 Service Mail  
   4.3 Service Web  
+
 ## 4.1.1 Identifications des biens  
 **Biens Physiques:** (importance)    
 - Serveur VPS (Haute)  
