@@ -77,7 +77,7 @@ docker push gaspardservais/woody_api_products:latest
 
 ```
 
-Nous avons aussi fait des changement dans notre docker-compose.yml. Nous avons remplacez le service api avec les 3 micro-services :
+Nous avons aussi fait des changement dans notre docker-compose.yml. Nous avons remplacez le service api avec les 3 micro-services et changé la dépendance du service reverse_proxy :
 
 ```
 services:
@@ -104,6 +104,18 @@ services:
       - "db"
     networks:
       - woody_network
+
+  reverse:
+    image: gaspardservais/woody_rp
+    ports:
+      - "80:8080"
+    depends_on:
+      - front
+      - api-misc
+      - api-orders
+      - api-products
+    networks:
+      - woody_network
 ```
 
 
@@ -115,14 +127,14 @@ Les changement qu'on a fait dans le fichier nginx :
 server {
   listen 8080;
 
-  location  /api/misc {
-    proxy_pass http://api_misc:5000/;
+  location  /api/misc/ {
+    proxy_pass http://api-misc:5000/api/misc/;
   }
-  location  /api/orders {
-    proxy_pass http://api_orders:5000/;
+  location  /api/orders/ {
+    proxy_pass http://api-orders:5000/api/orders/;
   }
-  location  /api/products {
-    proxy_pass http://api_products:5000/;
+  location  /api/products/ {
+    proxy_pass http://api-products:5000/api/products/;
   }
 
   location  /api/ {
@@ -232,20 +244,20 @@ limit_req_zone $binary_remote_addr zone=gateway:1m rate=5r/s;
 server {
   listen 8080;
 
-  location  /api/misc {
+  location  /api/misc/ {
     limit_req zone=gateway burst=2 nodelay;
     limit_req_status 429;
-    proxy_pass http://api_misc:5000/;
+    proxy_pass http://api-misc:5000/api/misc/;
   }
-  location  /api/orders {
+  location  /api/orders/ {
     limit_req zone=gateway burst=2 nodelay;
     limit_req_status 429;
-    proxy_pass http://api_orders:5000/;
+    proxy_pass http://api-orders:5000/api/orders/;
   }
-  location  /api/products {
+  location  /api/products/ {
     limit_req zone=gateway burst=2 nodelay;
     limit_req_status 429;
-    proxy_pass http://api_products:5000/;
+    proxy_pass http://api-products:5000/api/products/;
   }
 
   location  /api/ {
