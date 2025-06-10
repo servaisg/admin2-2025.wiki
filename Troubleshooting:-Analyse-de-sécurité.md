@@ -1,5 +1,5 @@
 ## 4.1 Gestion de la sécurité informatique:
-![AnalyseSécu drawio (1)](https://github.com/user-attachments/assets/63bfb700-e311-40c0-b272-f77807676b07)
+
 
 #### Explication Du schéma:
 Voici le schéma représentant l'infrastrucuture réseau:
