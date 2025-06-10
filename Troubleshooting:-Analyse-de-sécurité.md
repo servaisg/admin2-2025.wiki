@@ -8,7 +8,7 @@ Ce schéma représente l’**architecture réseau sécurisée** d’un serveur V
 
 ---
 
-## 1. VPS & Pare-feu
+### 1. VPS & Pare-feu
 
 - **VPS IP publique :** `54.36.183.245`
 - **Port SSH exposé :** `2222` → accès **admin** uniquement
@@ -16,42 +16,42 @@ Ce schéma représente l’**architecture réseau sécurisée** d’un serveur V
 
 ---
 
-## 2. Docker Engine
+### 2. Docker Engine
 
 Docker isole chaque service dans un **conteneur distinct**, chaque conteneur étant attaché à un **réseau privé** (bridge par défaut ou `user-defined`).
 
 ---
 
-## 3. Répartition des services
+### 3. Répartition des services
 
-### DNS (BIND)
+#### DNS (BIND)
 - **IP locale :** `172.17.0.2`
 - **Port exposé :** `53` (UDP + TCP)
 - Sert à résoudre les noms de domaine pour les autres services ou clients du réseau.
 
-### Mail (Docker Mailserver)
+#### Mail (Docker Mailserver)
 - **IP locale :** `172.20.0.2`
 - **Ports exposés :** `25`, `143`, `465`, `587`
 - Gère SMTP, IMAP, SSL/TLS pour envoi et réception de mails.
 
-### NGINX (Web)
+#### NGINX (Web)
 - **IP locale :** `172.22.0.3`
 - **Ports exposés :** `80`, `443`
 - Sert le site web (HTTP/HTTPS) et redirige les requêtes PHP vers PHP-FPM.
 
-### PHP-FPM
+#### PHP-FPM
 - **IP locale :** `172.22.0.2`
 - **Port :** `9000`
 - Ne communique qu’avec NGINX pour interpréter les scripts PHP.
 
-### MariaDB
+#### MariaDB
 - **IP locale :** `172.21.0.2`
 - **Port :** `3306`
 - Accès restreint à PHP-FPM via le réseau interne Docker.
 
 ---
 
-## 4. Flux réseau
+### 4. Flux réseau
 
 | Source        | Destination     | Port(s)         | Protocole(s) | Rôle                          |
 |---------------|------------------|------------------|---------------|-------------------------------|
@@ -63,7 +63,7 @@ Docker isole chaque service dans un **conteneur distinct**, chaque conteneur ét
 
 ---
 
-## Résumé sécurité
+### Résumé sécurité
 
 - **Services non exposés à l’extérieur** : PHP-FPM, MariaDB, DNS
 - **Services exposés** : NGINX (80/443), Mailserver (25/143/465/587)
