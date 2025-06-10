@@ -12,7 +12,7 @@
 
 ### 2. Docker Engine
 
-Docker isole chaque service dans un **conteneur distinct**, chaque conteneur étant attaché à un **réseau privé** (bridge par défaut ou `user-defined`).
+Docker isole chaque service dans un conteneur distinct, chaque conteneur étant attaché à un réseau privé.
 
 ### 3. Répartition des services
 
