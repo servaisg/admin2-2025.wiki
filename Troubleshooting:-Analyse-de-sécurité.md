@@ -28,15 +28,18 @@ Voici le schéma représentant l'infrastrucuture réseau:
 - Réputation de l'organisation (Haute)  
 
 ### 4.1.2 Vulnérabilités et menaces
-**Biens/CIA(Confidentialité/Intégrité/Disponibilité)/Vulnérabilité/Menaces**  
-- **Serveur VPS** (Disponibilté): Accès root possible, faille dans le systeme --> DDOS  
-- **Accès SSH** (Confidentialité): Brute force, Port exposé --> Brute Force  
-- **Zone DNS** (Intégrité): Mauvaise config, absence DNSSEC --> Spoofing DNS  
-- **Base de données** (Confidentialité / Intégrité): Mauvaise authentification --> Vole de données  
-- **Code source sites web** (Intégrité): Vulnérabilités dans le code PHP, plugins non sécurisés -->Injection de code Malveillant  
-- **Service web** (Disponibilité): pas de rate limit --> DD0S, vol session  
-- **Mails envoyés/reçus** (Confidentialité): pas de chiffrement contenu --> Interception de mails  
-- **Réputation de l’organisation** (Tous):  détection d'intrusion, mauvais logs --> Perte de confiance
+| **Bien**                     | **Aspect concerné (CIA)** | **Vulnérabilités**                                                                 | **Menaces**                                                                 |
+|-----------------------------|----------------------------|-------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
+| Serveur VPS                 | Disponibilité              | Accès root possible, failles système, overload CPU ou stockage                     | Déni de service (DoS), compromission totale du serveur                      |
+| Accès SSH                   | Confidentialité            | Port exposé, brute force possible, mauvaise gestion des clés                       | Intrusion par force brute, vol d'identifiants                               |
+| Zone DNS                    | Intégrité                  | Mauvaise configuration, absence de signature DNSSEC, fichiers modifiables          | Spoofing DNS, redirection vers des sites malveillants                       |
+| Base de données             | Confidentialité / Intégrité | Mauvaise authentification, injection SQL, mot de passe root par défaut            | Vol de données, altération des contenus                                     |
+| Code source sites web       | Intégrité                  | Vulnérabilités dans le code PHP, plugins non sécurisés                             | Injection de code malveillant, site defacé                                 |
+| Service web (Nginx/PHP)     | Disponibilité              | Pas de rate limiting, faille XSS/CSRF possibles                                    | Attaque DDoS, vol de session, escalade de privilège                        |
+| Comptes utilisateurs        | Confidentialité            | Mot de passe faible ou non chiffré, aucun 2FA                                      | Usurpation d’identité, fuite d’informations                                |
+| Mails envoyés/reçus         | Confidentialité            | SMTP sans TLS, pas de chiffrement contenu                                          | Interception de mails, hameçonnage                                          |
+| Réputation de l’organisation| Tous                       | Mauvais logs, absence de détection d’intrusion                                     | Perte de confiance des utilisateurs, sanctions externes (Blacklists, etc.) |
+
 ### 4.1.3 Analyse des risques
 
 | Menace                        | Probabilité | Impact | Estimation du risque | Contre-mesure proposée                                                  |
