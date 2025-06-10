@@ -211,6 +211,18 @@ rabbitmq:
 * Le nom de la table order a été changé en orders car order est un mot réservé en SQL
 * Code refactorisé pour pointer correctement vers orders
 
+### Représentation fonctionnel
+``` curl "http://localhost:5000/api/orders/do?order=pomme" ```
+
+sa réponse :
+``` 🕒 Order e9cbe191-34f9-4ef1-bb49-8773ce507c9c has been queued with product: pomme ```
+
+Pour voir que ça marche bien
+``` curl "http://localhost:5000/api/orders/?order_id=e9cbe191-34f9-4ef1-bb49-8773ce507c9c" ```
+(l'id est celui donné dans le ":clock3: Order e9cbe191-34f9-4ef1-bb49-8773ce507c9c")
+
+sa réponse :
+``` order "e9cbe191-34f9-4ef1-bb49-8773ce507c9c": ('Success',) ```
 # 3. API Gateway
 
  - Documentez comment vous avez protégé votre API contre une utilisation abusive. 
