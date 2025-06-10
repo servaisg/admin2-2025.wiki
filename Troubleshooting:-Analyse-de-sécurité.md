@@ -164,7 +164,6 @@ Contre-mesures humaines
   4.2 **Perte de données** : on restaure les fichiers critiques à partir des sauvegardes.  
   4.3 **Coordination** : communication rapide avec les collègues pour relancer les services ensemble.  
 
-
 ## 4.1.6 Amélioration continue
 1. **vulnérabilités connues**
 2. **Suivre les mises a jour de sécurité des services qu'on utilise**
