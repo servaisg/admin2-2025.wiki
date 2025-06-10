@@ -129,27 +129,39 @@ Contre-mesures humaines
 
 ## 4.1.5 Gestion des risques résiduels et procédures de détection/réaction/récupération
 1. Réaction aux incidents
+
   1.1 RPO : On accepte de perdre au maximum 1 jour de données, donc les sauvegardes critiques sont faites tous les jours.
   1.2 RTO : On estime pouvoir restaurer un système en 4 jours maximum, selon le type de service impacté.
   1.3 Backups : Des backups sont réalisés pour les fichiers critiques comme la base de données ou la configuration mail.
   1.4 Alertes : Fail2ban est configuré pour envoyer des mails lorsqu’il y a des tentatives d’intrusion par SSH.
   1.5 Documentation d'urgence : Un fichier README contient les étapes à suivre pour restaurer un service ou relancer un conteneur.
 
-2. Détection
-  2.1 Fail2ban : Bloque automatiquement les IP après plusieurs échecs de connexion SSH.
-  2.2 Logs : Les logs des conteneurs et du VPS sont régulièrement vérifiés manuellement.
-  2.3 DNS : Des commandes comme dig sont utilisées pour surveiller les réponses DNS et vérifier que tout fonctionne.
-3. Réaction
-  3.1 Fermeture temporaire des ports via UFW en cas d’attaque active.
-  3.2 Vérification des conteneurs pour s’assurer qu’il n’y a pas de comportement suspect.
-  3.3 Changement des mots de passe (base de données, mail, VPS) si un doute existe.
-  3.4 Arrêt des services concernés pour éviter d’aggraver les dégâts.
-  3.5 Backup des fichiers encore accessibles avant toute restauration.
-  3.6 Redéploiement du conteneur concerné à partir de l’image ou des fichiers de config sauvegardés. 
-4. Récupération
-  4.1 VPS inaccessible : possibilité de relancer les services sur un autre VPS si besoin.
-  4.2 Perte de données : on restaure les fichiers critiques à partir des sauvegardes.
-  4.3 Coordination : communication rapide avec les collègues pour relancer les services ensemble.
+---
+
+2. **Détection**  
+
+  **2.1 Fail2ban** : Bloque automatiquement les IP après plusieurs échecs de connexion SSH.  
+  **2.2 Logs** : Les logs des conteneurs et du VPS sont régulièrement vérifiés manuellement.  
+  **2.3 DNS** : Des commandes comme dig sont utilisées pour surveiller les réponses DNS et vérifier que tout fonctionne.  
+
+---
+
+3. Réaction  
+
+  3.1 **Fermeture temporaire des ports** via UFW en cas d’attaque active.  
+  3.2 **Vérification des conteneurs** pour s’assurer qu’il n’y a pas de comportement suspect.  
+  3.3 **Changement des mots de passe** si un doute existe.  
+  3.4 **Arrêt des services concernés** pour éviter d’aggraver les dégâts.  
+  3.5 **Backup des fichiers encore accessibles** avant toute restauration.  
+  3.6 **Redéploiement du conteneur** concerné à partir de l’image ou des fichiers de config sauvegardés.   
+
+---
+
+4. **Récupération**  
+
+  4.1 **VPS inaccessible** : possibilité de relancer les services sur un autre VPS si besoin.  
+  4.2 **Perte de données** : on restaure les fichiers critiques à partir des sauvegardes.  
+  4.3 **Coordination** : communication rapide avec les collègues pour relancer les services ensemble.  
 
 
 ## 4.1.6 Amélioration continue
