@@ -83,16 +83,17 @@ Voici le schéma représentant l'infrastrucuture réseau:
 
 ## 4.1.3 Analyse des risques
 
-| Menace                        | Probabilité | Impact | Estimation du risque | Contre-mesure proposée                                                  |
-|-------------------------------|-------------|--------|-----------------------|---------------------------------------------------------------------------|
-| Attaque DDoS                 | Faible      | Moyen  | Faible                | Reverse proxy, limite de requête                                        |
-| Brute force SSH              | Moyenne     | Fort   | Élevé                | Port non standard, fail2ban                                              |
-| Spoofing DNS                 | Moyenne     | Fort   | Élevé                | DNSSEC activé, fichiers de zone en lecture seule                         |
-| Vol de données               | Moyenne     | Fort   | Élevé                | Droits restreints, base de données sécurisée                             |
-| Injection de code malveillant| Moyenne     | Moyen  | Moyen                | Mises à jour régulières, sécurité PHP/Web           |
-| Vol de session utilisateur   | Moyenne     | Fort   | Élevé                | HTTPS obligatoire, tokens sécurisés, expiration des sessions             |
-| Interception de mails        | Faible      | Fort   | Moyen                | SMTP avec TLS, DKIM, SPF, DMARC                                          |
-| Perte de confiance           | Moyenne   | Fort   | Élevé                  | Monitoring, réponse rapide aux incidents, transparence                   |
+
+| Menace                          | Probabilité | Impact | Estimation du risque | Contre-mesure proposée                                                   |
+|---------------------------------|-------------|--------|-----------------------|----------------------------------------------------------------------------|
+| Déni de service (DoS / DDoS)    | Faible      | Moyen  | Faible                | Reverse proxy, limitation des requêtes                   |
+| Intrusion SSH (brute force)     | Moyenne     | Fort   | Élevé                 | Port SSH personnalisé, fail2ban, clés SSH                                 |
+| Spoofing DNS                    | Moyenne     | Fort   | Élevé                 | DNSSEC, droits en lecture seule sur la zone DNS                           |
+| Vol de données                  | Moyenne     | Fort   | Élevé                 | Droits d’accès restreints, mot de passe fort, accès depuis VLAN sécurisé  |
+| Injection de code malveillant   | Moyenne     | Moyen  | Moyen                 | Mises à jour fréquentes, filtrage des entrées, désactivation fonctions PHP |
+| Vol de session utilisateur      | Moyenne     | Fort   | Élevé                 | HTTPS obligatoire, tokens avec expiration, SameSite cookies               |
+| Interception de mails           | Faible      | Fort   | Moyen                 | TLS obligatoire, SPF, DKIM, DMARC                                         |
+| Perte de confiance des usagers  | Moyenne     | Fort   | Élevé                 | Monitoring, alertes, réponse rapide, communication transparente           |
 
 
 ## 4.1.4 Contre-mesures
