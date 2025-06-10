@@ -215,10 +215,10 @@ rabbitmq:
 ``` 
 dnsadmin@vps-1b3ffdfe:~/tp9-ht/woodytoys$ curl "http://localhost:5000/api/orders/do?order=pomme"
 🕒 Order cd7b8961-cf64-4e9c-afd3-67a84014cd64 has been queued with product: pommednsadmin@vps-1b3ffdfe:~/tp9-ht/woodytoys$
+
 dnsadmin@vps-1b3ffdfe:~/tp9-ht/woodytoys$ curl "http://localhost:5000/api/orders/?order_id=cd7b8961-cf64-4e9c-afd3-67a84014cd64"
-order "cd7b8961-cf64-4e9c-afd3-67a84014cd64": ('Success',)dnsadmin@vps-1b3ffdfe:~/tp9-ht/woodytoys$
-dnsadmin@vps-1b3ffdfe:~/tp9-ht/woodytoys$
-```
+order "cd7b8961-cf64-4e9c-afd3-67a84014cd64": ('Success',) ```
+
 # 3. API Gateway
 
  - Documentez comment vous avez protégé votre API contre une utilisation abusive. 
