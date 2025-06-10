@@ -1,6 +1,6 @@
 # TP10 : High Scalability on Woodytoys
 
-Noms des auteurs :  Gaspard Servais
+Noms des auteurs :  Gaspard Servais et Moné Canadell Fabian
 
 Date de réalisation : 05/06/2025
 
