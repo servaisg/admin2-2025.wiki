@@ -280,21 +280,18 @@ server {
 
  - Expliquez votre procédure de validation de votre API Gateway.
 
- spam des API calls avec `for i in {1..10}; do   curl -s -o /dev/null -w "%{http_code}\n" -L http://localhost:80/api/ping; done` pour obtenir un code d'erreur.
+ spam des API calls avec `for i in {1..10}; do   curl -s -o /dev/null -w "%{http_code}\n" -L http://localhost:80/api/misc/heavy?name=test; done` pour obtenir un code d'erreur.
 
 ```
-dnsadmin@vps-1b3ffdfe:~/tp9-ht/woodytoys/services$ for i in {1..10}; do   curl -s -o /dev/null -w "%{http_code}\n" -L http://localhost/api/ping; done
+dnsadmin@vps-1b3ffdfe:~/tp9-ht/woodytoys/services$ for i in {1..10}; do   curl -s -o /dev/null -w "%{http_code}\n" -L http://localhost:80/api/misc/heavy?name=test; done
 200
 200
-200
-200
-200
-200
-200
-200
-200
-200
-dnsadmin@vps-1b3ffdfe:~/tp9-ht/woodytoys/services$ for i in {1..10}; do   curl -s -o /dev/null -w "%{http_code}\n" -L http://localhost/api/ping; done
 200
 429
+429
+200
+429
+429
+429
+200
 ```
