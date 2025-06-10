@@ -130,11 +130,11 @@ Contre-mesures humaines
 ## 4.1.5 Gestion des risques résiduels et procédures de détection/réaction/récupération
 1. **Réaction aux incidents**
 
-  1.1 RPO : On accepte de perdre au maximum 1 jour de données, donc les sauvegardes critiques sont faites tous les jours.
-  1.2 RTO : On estime pouvoir restaurer un système en 4 jours maximum, selon le type de service impacté.
-  1.3 Backups : Des backups sont réalisés pour les fichiers critiques comme la base de données ou la configuration mail.
-  1.4 Alertes : Fail2ban est configuré pour envoyer des mails lorsqu’il y a des tentatives d’intrusion par SSH.
-  1.5 Documentation d'urgence : Un fichier README contient les étapes à suivre pour restaurer un service ou relancer un conteneur.
+  1.1 **RPO**: On accepte de perdre au maximum 1 jour de données, donc les sauvegardes critiques sont faites tous les jours.  
+  1.2 **RTO** : On estime pouvoir restaurer un système en 4 jours maximum, selon le type de service impacté.  
+  1.3 **Backups** : Des backups sont réalisés pour les fichiers critiques comme la base de données ou la configuration mail.  
+  1.4 **Alertes** : Fail2ban est configuré pour envoyer des mails lorsqu’il y a des tentatives d’intrusion par SSH.  
+  1.5 **Documentation d'urgence** : Un fichier README contient les étapes à suivre pour restaurer un service ou relancer un conteneur.  
 
 ---
 
