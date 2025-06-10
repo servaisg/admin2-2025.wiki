@@ -4,23 +4,15 @@
 #### Explication Du schéma:
 # Analyse du schéma réseau
 
-Ce schéma représente l’**architecture réseau sécurisée** d’un serveur VPS hébergeant différents services via **Docker**. L’objectif est de montrer comment les services (web, DNS, mail, DB) sont **isolés** tout en restant **accessibles** selon les besoins.
-
----
-
 ### 1. VPS & Pare-feu
 
 - **VPS IP publique :** `54.36.183.245`
-- **Port SSH exposé :** `2222` → accès **admin** uniquement
+- **Port SSH exposé :** `2222` accès à admin
 - **Pare-feu UFW actif** : il filtre les connexions entrantes/sortantes et n'autorise que les ports nécessaires.
-
----
 
 ### 2. Docker Engine
 
 Docker isole chaque service dans un **conteneur distinct**, chaque conteneur étant attaché à un **réseau privé** (bridge par défaut ou `user-defined`).
-
----
 
 ### 3. Répartition des services
 
@@ -29,49 +21,33 @@ Docker isole chaque service dans un **conteneur distinct**, chaque conteneur ét
 - **Port exposé :** `53` (UDP + TCP)
 - Sert à résoudre les noms de domaine pour les autres services ou clients du réseau.
 
-#### Mail (Docker Mailserver)
+#### Mail 
 - **IP locale :** `172.20.0.2`
 - **Ports exposés :** `25`, `143`, `465`, `587`
 - Gère SMTP, IMAP, SSL/TLS pour envoi et réception de mails.
 
-#### NGINX (Web)
+#### NGINX
 - **IP locale :** `172.22.0.3`
 - **Ports exposés :** `80`, `443`
 - Sert le site web (HTTP/HTTPS) et redirige les requêtes PHP vers PHP-FPM.
 
-#### PHP-FPM
+#### PHP
 - **IP locale :** `172.22.0.2`
 - **Port :** `9000`
-- Ne communique qu’avec NGINX pour interpréter les scripts PHP.
+- communique avec NGINX pour interpréter les scripts PHP.
 
 #### MariaDB
 - **IP locale :** `172.21.0.2`
 - **Port :** `3306`
-- Accès restreint à PHP-FPM via le réseau interne Docker.
+- Accès restreint à PHP via le réseau interne Docker.
 
----
-
-### 4. Flux réseau
-
-| Source        | Destination     | Port(s)         | Protocole(s) | Rôle                          |
-|---------------|------------------|------------------|---------------|-------------------------------|
-| Internet       | NGINX            | 80, 443          | HTTP/HTTPS    | Accès utilisateur au site web |
-| Internet       | Mailserver       | 25, 143, 465, 587| SMTP/IMAP     | Envoi et réception d'emails   |
-| NGINX          | PHP-FPM          | 9000             | FastCGI       | Traitement des scripts PHP    |
-| PHP-FPM        | MariaDB          | 3306             | MySQL         | Lecture/écriture BDD          |
-| Docker Engine  | DNS              | 53               | TCP/UDP       | Résolution DNS interne        |
-
----
 
 ### Résumé sécurité
 
-- **Services non exposés à l’extérieur** : PHP-FPM, MariaDB, DNS
-- **Services exposés** : NGINX (80/443), Mailserver (25/143/465/587)
+- **Services non exposés à l’extérieur** : PHP, MariaDB, DNS
+- **Services exposés** : NGINX, Mailserver
 - **Pare-feu UFW** actif et restreint
 - **Réseaux Docker séparés par service** pour un cloisonnement optimal
-
----
-
 
 
 ## 4.1.1 Identifications des biens  
