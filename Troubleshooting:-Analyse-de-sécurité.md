@@ -97,48 +97,61 @@ Voici le schéma représentant l'infrastrucuture réseau:
 
 
 ## 4.1.4 Contre-mesures
-**Contre-mesures humaines**  
-- mots de passe forts  
-- utilisateur non-root  
-- clé SSH  
-- gestion des secrets  
+Contre-mesures humaines
+
+- Mots de passe forts : utilisation de mots de passe complexes pour les bases de données et services critiques afin de limiter les accès non autorisés. ✅
+
+- Utilisateur non-root : connexion SSH via un utilisateur non-root (dnsadmin) pour éviter toute compromission totale du VPS en cas d’intrusion. ✅
+
+- Clé SSH : authentification configurée par clé publique/privée pour remplacer les mots de passe SSH, réduisant fortement les risques de brute force. ✅
+
+- Gestion des secrets : utilisation de fichiers .env (ex. mailserver.env) pour éviter de stocker les identifiants ou mots de passe directement dans le code. ✅
   
 **Contre-mesures physiques**  
-- fournisseur professionnel  
-- données critiques  
+- Fournisseur professionnel : le serveur est hébergé chez un fournisseur VPS fiable qui assure une certaine sécurité physique (électricité, accès restreint, etc.). ✅
+
+- Données critiques : aucune stratégie claire de backup externe ou redondance mise en place pour les données sensibles. ❌
 
 **Contre-mesures techniques**
-- Pare-feu UFW
-- DNSSEC
-- mail sécurisé
-- HTTPS activé
-- Fail2ban
-- Logs surveillés
-- volumes Docker
+- **Pare-feu UFW** : UFW est actif et configure les ports strictement nécessaires pour limiter la surface d’attaque. ✅
+
+- **DNSSEC** : les zones DNS sont signées avec DNSSEC pour assurer l’intégrité des réponses DNS et contrer le spoofing. ✅
+
+- **Mail sécurisé** : le serveur mail utilise TLS pour le chiffrement des communications, et les standards SPF, DKIM et DMARC sont configurés. ✅
+
+- **HTTPS activé** : les services web sont sécurisés avec HTTPS, utilisant un certificat auto-signé ou Let's Encrypt. ✅
+
+- **Fail2ban** : installé pour surveiller les tentatives de connexion SSH et bannir les IP malveillantes. ✅
+
+- **Logs surveillés** : les logs des conteneurs sont redirigés vers des fichiers sur le VPS pour permettre leur consultation. ✅
+
+- **Volumes Docker** : les conteneurs critiques comme MariaDB ou mailserver utilisent des volumes persistants pour ne pas perdre les données au redémarrage. ✅
 
 ## 4.1.5 Gestion des risques résiduels et procédures de détection/réaction/récupération
-1. Réaction aux incidents  
-  1.1 **RPO**: 1 jours (pour les backups)  
-  1.2 **RTO**: 4 à 6 heures (restaurer une sauvegarde)  
-  1.3 **Backups**: pour les fichiers critiques  
-  1.4 **Alertes**: Fail2ban envoie des mails si il y a tentative d'intrusion  
-  1.5 **Documentation d'urgence**: README pour décrire les étapes de restauration  
+1. Réaction aux incidents
+  1.1 RPO : On accepte de perdre au maximum 1 jour de données, donc les sauvegardes critiques sont faites tous les jours.
+  1.2 RTO : On estime pouvoir restaurer un système en 4 jours maximum, selon le type de service impacté.
+  1.3 Backups : Des backups sont réalisés pour les fichiers critiques comme la base de données ou la configuration mail.
+  1.4 Alertes : Fail2ban est configuré pour envoyer des mails lorsqu’il y a des tentatives d’intrusion par SSH.
+  1.5 Documentation d'urgence : Un fichier README contient les étapes à suivre pour restaurer un service ou relancer un conteneur.
 
 2. Détection
-  2.1 **Fail2ban**: pour détecter et bloquer les attaques SSH  
-  2.2 **logs** : surveiller les logs  
-  2.3 **DNS**: surveiller grace a des commandes  
-3. Réaction  
-  3.1 Fermeture temporair des ports  
-  3.2 Verifier les conteneurs  
-  3.3 Changer le MDP  
-  3.4 Arrêt des services concernés  
-  3.5 Backups des fichiers  
-  3.6 redéploiement du conteneur  
-4. Récupération  
-  4.1 VPS inacessible: restauration sur un VPS Alternatif  
-  4.2 Perte de donnée: Utiliser les backups  
-  4.3 Parler avec les collègues pour une reprise rapide  
+  2.1 Fail2ban : Bloque automatiquement les IP après plusieurs échecs de connexion SSH.
+  2.2 Logs : Les logs des conteneurs et du VPS sont régulièrement vérifiés manuellement.
+  2.3 DNS : Des commandes comme dig sont utilisées pour surveiller les réponses DNS et vérifier que tout fonctionne.
+3. Réaction
+  3.1 Fermeture temporaire des ports via UFW en cas d’attaque active.
+  3.2 Vérification des conteneurs pour s’assurer qu’il n’y a pas de comportement suspect.
+  3.3 Changement des mots de passe (base de données, mail, VPS) si un doute existe.
+  3.4 Arrêt des services concernés pour éviter d’aggraver les dégâts.
+  3.5 Backup des fichiers encore accessibles avant toute restauration.
+  3.6 Redéploiement du conteneur concerné à partir de l’image ou des fichiers de config sauvegardés. 
+4. Récupération
+  4.1 VPS inaccessible : possibilité de relancer les services sur un autre VPS si besoin.
+  4.2 Perte de données : on restaure les fichiers critiques à partir des sauvegardes.
+  4.3 Coordination : communication rapide avec les collègues pour relancer les services ensemble.
+
+
 ## 4.1.6 Amélioration continue
 1. **vulnérabilités connues**
 2. **Suivre les mises a jour de sécurité des services qu'on utilise**
