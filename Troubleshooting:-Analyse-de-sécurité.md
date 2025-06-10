@@ -128,7 +128,7 @@ Contre-mesures humaines
 - **Volumes Docker** : les conteneurs critiques comme MariaDB ou mailserver utilisent des volumes persistants pour ne pas perdre les données au redémarrage. ✅
 
 ## 4.1.5 Gestion des risques résiduels et procédures de détection/réaction/récupération
-1. Réaction aux incidents
+1. **Réaction aux incidents**
 
   1.1 RPO : On accepte de perdre au maximum 1 jour de données, donc les sauvegardes critiques sont faites tous les jours.
   1.2 RTO : On estime pouvoir restaurer un système en 4 jours maximum, selon le type de service impacté.
@@ -146,7 +146,7 @@ Contre-mesures humaines
 
 ---
 
-3. Réaction  
+3. **Réaction**  
 
   3.1 **Fermeture temporaire des ports** via UFW en cas d’attaque active.  
   3.2 **Vérification des conteneurs** pour s’assurer qu’il n’y a pas de comportement suspect.  
