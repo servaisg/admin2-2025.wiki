@@ -2,7 +2,7 @@
 
 ![AnalyseSecu drawio_2](https://github.com/user-attachments/assets/582f3786-85b7-466a-a45b-7c5d004b597b)
 
-##Explication Du schéma:
+## Explication Du schéma:
 ### Analyse du schéma réseau
 
 ### 1. VPS & Pare-feu
