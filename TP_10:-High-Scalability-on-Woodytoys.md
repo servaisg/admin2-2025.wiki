@@ -143,8 +143,73 @@ server {
 
 Expliquez comment vous avez mis en place votre messagerie RabbitMQ.  Qui émets les messages?  Que contiennent-ils? Qui les reçoit?  N'hésitez pas à illustrer vos explications par un schéma. 
 
+## RabbitMQ
+Mise en place de RabbitMQ
+Dans ce projet, nous avons mis en œuvre une architecture orientée messages en utilisant RabbitMQ comme système de messagerie asynchrone. Cela permet de découpler le traitement des commandes (orders) de leur émission.
+
+## Qui émet les messages ?
+Le microservice api-orders, via un endpoint HTTP /api/orders/do, émet les messages dans RabbitMQ. Lorsqu’un client fait une requête HTTP pour passer une commande, un message JSON est généré et publié dans la file order_tasks.
+
+Contenu du message :
+```
+{
+  "order_id": "uuid généré",
+  "product": "nom du produit",
+  "timestamp": "date en UTC"
+}
+
+```
+
+Un second microservice, le consumer-orders, consomme les messages depuis RabbitMQ. Il effectue le traitement métier associé (vérifications lourdes, validation), puis sauvegarde la commande dans la base de données MySQL avec son statut (Success ou Failure).
+
+Schéma de communication
+```
+  [ Client HTTP ]
+        |
+        v
+/api/orders/do
+        |
+        v
+[ api-orders ] ---> [ RabbitMQ 🐰 queue: order_tasks ]
+                              |
+                              v
+                      [ consumer-orders ]
+                              |
+                              v
+                      [ Base de données MySQL ]
+
+```
+
 Documentez votre configuration RabbitMQ et indiquez ce que vous avez du changer au niveau du code ou de la configuration des éléments pré-existants de votre infrastructure. 
 
+## Configuration RabbitMQ
+La configuration du docker-compose.yml :
+```
+rabbitmq:
+  image: rabbitmq:3-management
+  ports:
+    - "15672:15672"  # interface admin
+    - "5672:5672"    # port de communication AMQP
+  environment:
+    RABBITMQ_DEFAULT_USER: admin
+    RABBITMQ_DEFAULT_PASS: admin
+
+```
+
+### Modifications importantes du code
+1. Émission (main.py)
+* Création de la connexion AMQP via pika
+* Déclaration explicite de la queue order_tasks (persistante)
+* Publication du message JSON
+
+2. Consommation (consumer.py)
+* Reconnexion automatique à RabbitMQ si le service n’est pas prêt
+* Décodage du message JSON
+* Traitement via process_order()
+
+3. Infrastructure
+* Le nom de la table order a été changé en orders car order est un mot réservé en SQL
+* Code refactorisé pour pointer correctement vers orders
 
 # 3. API Gateway
 
