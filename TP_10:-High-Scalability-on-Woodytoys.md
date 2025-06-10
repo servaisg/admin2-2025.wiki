@@ -211,7 +211,7 @@ rabbitmq:
 * Le nom de la table order a été changé en orders car order est un mot réservé en SQL
 * Code refactorisé pour pointer correctement vers orders
 
-### Représentation fonctionnel
+### Représentation fonctionnelle
 ``` 
 dnsadmin@vps-1b3ffdfe:~/tp9-ht/woodytoys$ curl "http://localhost:5000/api/orders/do?order=pomme"
 🕒 Order cd7b8961-cf64-4e9c-afd3-67a84014cd64 has been queued with product: pommednsadmin@vps-1b3ffdfe:~/tp9-ht/woodytoys$
